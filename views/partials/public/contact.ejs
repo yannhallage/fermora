@@ -1,0 +1,28 @@
+<section id="contact" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24">
+  <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20">
+    <div data-reveal>
+      <span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">06 / Contact</span>
+      <h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Parlons de <span class="text-[#648343]">vos besoins.</span></h2>
+      <p class="mt-5 text-[#58675b] leading-relaxed">Une question sur un produit, une demande de prix ou un projet d’approvisionnement ? Préparez votre message en quelques instants.</p>
+      <div class="mt-8 flex gap-4 items-center"><span class="size-12 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="map-pin"></i></span><div><p class="font-bold">Côte d’Ivoire</p><p class="text-sm text-[#647167]">Adresse précise à renseigner</p></div></div>
+      <% if (site.phone) { %><div class="mt-6"><a href="tel:<%= site.phone %>" class="inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold">Appeler Fermora</a></div><% } %>
+      <% if (site.whatsappNumber) { %><div class="mt-6"><a href="https://wa.me/<%= site.whatsappNumber %>" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold">Discuter sur WhatsApp</a></div><% } %>
+    </div>
+    <form id="contactForm" method="post" action="/contact" data-whatsapp="<%= site.whatsappNumber %>" class="bg-white rounded-[28px] border border-[#18392b]/10 p-5 sm:p-8 space-y-5">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="text-sm font-bold">Nom complet *<input name="name" required maxlength="100" autocomplete="name" placeholder="Votre nom" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
+        <label class="text-sm font-bold">Téléphone *<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+225 ..." class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
+      </div>
+      <label class="block text-sm font-bold">Email (facultatif)<input name="email" type="email" maxlength="150" autocomplete="email" placeholder="vous@exemple.ci" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="text-sm font-bold">Type de demande<select id="requestType" name="type" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option>Information produit</option><option>Commande en gros / devis</option><option>Autre demande</option></select></label>
+        <label class="text-sm font-bold">Produit<select id="productSelect" name="product" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option value="">Non précisé</option><% contactProducts.forEach((product) => { %><option value="<%= product.name %>"><%= product.name %></option><% }) %></select></label>
+      </div>
+      <label class="block text-sm font-bold">Votre message *<textarea name="message" required maxlength="2000" rows="4" placeholder="Précisez les quantités souhaitées et vos besoins…" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></textarea></label>
+      <button class="w-full bg-[#18392b] hover:bg-[#31563c] transition text-white rounded-full py-4 px-5 font-bold flex justify-center items-center gap-3" type="submit">Préparer ma demande <i data-lucide="arrow-right" class="size-5"></i></button>
+      <p class="text-xs text-[#647167] leading-relaxed">Version de démonstration : aucune donnée n’est envoyée ni enregistrée sur un serveur. Le message peut être copié ou transmis via WhatsApp une fois le numéro configuré.</p>
+      <noscript><p class="rounded-xl bg-[#eef0e5] p-4 text-sm">La préparation locale du message requiert JavaScript. Le formulaire serveur n’est pas encore activé et aucune donnée ne sera enregistrée.</p></noscript>
+      <div id="formResult" hidden class="rounded-xl bg-[#eef0e5] p-4 space-y-3" role="status"><p id="resultText" class="text-sm"></p><textarea id="preparedMessage" readonly rows="5" aria-label="Message préparé" class="w-full rounded-lg bg-white p-3 text-sm"></textarea><button type="button" id="copyMessage" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Copier le message</button><a id="sendWhatsApp" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Ouvrir WhatsApp</a></div>
+    </form>
+  </div>
+</section>

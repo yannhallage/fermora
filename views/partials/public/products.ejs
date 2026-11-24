@@ -1,0 +1,25 @@
+<section id="produits" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-14 lg:py-20">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5" data-reveal>
+    <div><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">01 / Notre sélection</span><h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Les produits de <span class="text-[#648343]">notre ferme.</span></h2><p class="text-[#58675b] mt-4 max-w-xl leading-relaxed">Découvrez notre sélection agricole et avicole, pour vos besoins du quotidien et vos approvisionnements professionnels.</p></div>
+    <a href="#contact" class="inline-flex self-start lg:self-auto items-center gap-2 font-bold text-sm underline underline-offset-4">Une demande particulière ? <i data-lucide="arrow-up-right" class="size-4"></i></a>
+  </div>
+  <form method="get" action="/#produits" class="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
+    <div id="filters" class="flex flex-wrap gap-2" aria-label="Filtrer les produits">
+      <button type="submit" name="categorie" value="all" aria-pressed="<%= activeCategory === 'all' %>" class="rounded-full px-5 py-2.5 text-sm font-bold <%= activeCategory === 'all' ? 'bg-[#18392b] text-white' : 'border border-[#18392b]/15 hover:bg-[#e7edda]' %>">Tous</button>
+      <% categories.forEach((category) => { %>
+        <button type="submit" name="categorie" value="<%= category.slug %>" aria-pressed="<%= activeCategory === category.slug %>" class="rounded-full px-5 py-2.5 text-sm font-bold <%= activeCategory === category.slug ? 'bg-[#18392b] text-white' : 'border border-[#18392b]/15 hover:bg-[#e7edda]' %>"><%= category.slug === 'volaille' ? 'Volailles' : category.name === 'Agriculture' ? 'Autres produits' : category.name %></button>
+      <% }) %>
+    </div>
+    <label class="flex items-center gap-2 bg-white border border-[#18392b]/15 rounded-full px-4 py-3"><i data-lucide="search" class="size-4 text-[#647167]"></i><input id="search" name="recherche" type="search" value="<%= searchTerm %>" placeholder="Rechercher un produit" aria-label="Rechercher un produit" class="min-w-0 w-full sm:w-48 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#648343] rounded"></label>
+  </form>
+  <% if (products.length > 0) { %>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+      <% products.forEach((product) => { %>
+        <%- include('product-card', { product }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p id="empty" class="py-12 text-center text-[#647167]" role="status">Aucun produit ne correspond à votre recherche.</p>
+  <% } %>
+  <p class="mt-5 text-xs text-[#647167]">Sélection illustrative — prix et disponibilités à confirmer auprès de l’exploitation.</p>
+</section>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="<%= site.language %>" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18392b">
+  <meta name="description" content="<%= meta.description %>">
+  <link rel="canonical" href="<%= meta.canonical %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= site.name %>">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= meta.canonical %>">
+  <title><%= meta.title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="/js/home.js" defer></script>
+</head>
+<body class="bg-[#faf9f4] text-[#20392b] font-['DM_Sans',sans-serif] antialiased selection:bg-[#d9e6ad]">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:p-4">Aller au contenu</a>
+  <%- include('../' + page) %>
+</body>
+</html>
