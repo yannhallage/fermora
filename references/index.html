@@ -1,65 +1,1075 @@
 <!doctype html>
 <html lang="fr-CI" class="scroll-smooth">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18392b"><meta name="description" content="Découvrez Fermora, son exploitation agricole, ses volailles et ses produits. Contactez-nous pour vos besoins en détail ou en gros.">
-<title>FERMORA — De la ferme à votre table</title>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-</head>
-<body class="bg-[#faf9f4] text-[#20392b] font-['DM_Sans',sans-serif] antialiased selection:bg-[#d9e6ad]">
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:p-4">Aller au contenu</a>
-<div class="bg-[#18392b] text-[#e3e9d9] text-xs"><div class="max-w-7xl mx-auto px-5 lg:px-10 py-2.5 flex justify-center sm:justify-between items-center gap-3"><span class="flex items-center gap-2"><i data-lucide="map-pin" class="size-3.5"></i> Production agricole & avicole · Côte d’Ivoire</span><a href="#contact" class="hidden sm:flex items-center gap-2 hover:text-white">Particuliers & professionnels <i data-lucide="arrow-up-right" class="size-3.5"></i></a></div></div>
-<header class="sticky top-0 z-40 bg-[#faf9f4]/95 backdrop-blur border-b border-[#18392b]/10"><div class="max-w-7xl mx-auto px-5 lg:px-10 h-[76px] flex items-center justify-between gap-5">
-<a href="#accueil" class="flex items-center gap-2.5" aria-label="Fermora, accueil"><span class="bg-[#18392b] text-[#d9e6ad] rounded-2xl size-11 grid place-items-center"><i data-lucide="sprout" class="size-7"></i></span><span class="font-['Manrope'] font-extrabold text-[23px] tracking-[-0.06em] leading-none">FERMORA<span class="block text-[8px] tracking-[.22em] font-bold mt-1">AGRICULTURE & ÉLEVAGE</span></span></a>
-<nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-8 text-sm font-semibold"><a href="#accueil" class="hover:text-[#66833f]">Accueil</a><a href="#produits" class="hover:text-[#66833f]">Nos produits</a><a href="#exploitation" class="hover:text-[#66833f]">Notre ferme</a><a href="#engagements" class="hover:text-[#66833f]">Nos engagements</a></nav>
-<a href="#contact" class="hidden lg:inline-flex items-center gap-2 bg-[#18392b] text-white px-5 py-3 rounded-full text-sm font-bold hover:bg-[#31563c] transition">Nous contacter <i data-lucide="arrow-up-right" class="size-4"></i></a>
-<button id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden size-11 rounded-full border border-[#18392b]/20 grid place-items-center"><i data-lucide="menu" class="size-6"></i></button></div>
-<nav id="mobileMenu" hidden aria-label="Navigation mobile" class="lg:hidden border-t border-[#18392b]/10 px-5 pb-5 pt-2 bg-[#faf9f4]"><a class="block py-3 border-b border-black/5" href="#accueil">Accueil</a><a class="block py-3 border-b border-black/5" href="#produits">Nos produits</a><a class="block py-3 border-b border-black/5" href="#exploitation">Notre ferme</a><a class="block py-3 border-b border-black/5" href="#engagements">Nos engagements</a><a class="block mt-3 p-3 rounded-xl text-center bg-[#18392b] text-white" href="#contact">Nous contacter</a></nav></header>
-<main id="main">
-<section id="accueil" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-7"><div class="relative min-h-[650px] lg:min-h-[610px] rounded-[28px] lg:rounded-[38px] overflow-hidden bg-[#18392b] isolate flex items-end lg:items-center"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=2000&q=85" alt="Volailles dans un environnement agricole" fetchpriority="high" class="absolute inset-0 size-full object-cover object-center -z-20"><div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#10291e] via-[#10291e]/75 to-[#10291e]/10 lg:bg-gradient-to-r lg:from-[#10291e]/95 lg:via-[#10291e]/65 lg:to-transparent"></div><div class="p-6 sm:p-12 lg:p-16 max-w-[760px] text-white" data-reveal><div class="inline-flex items-center gap-2 text-xs font-bold tracking-wide bg-white/10 border border-white/25 backdrop-blur-sm rounded-full px-4 py-2 mb-6"><span class="size-2 rounded-full bg-[#d9e6ad] motion-safe:animate-pulse"></span> LA TERRE, NOTRE PASSION</div><h1 class="font-['Manrope'] font-extrabold text-[clamp(2.65rem,6.1vw,5.25rem)] tracking-[-.065em] leading-[1.04]">Le meilleur de la ferme,<br><span class="text-[#d9e6ad]">près de chez vous.</span></h1><p class="mt-5 text-white/85 text-base sm:text-lg leading-relaxed max-w-lg">Volailles, œufs et produits agricoles : découvrez une exploitation qui place la qualité, la proximité et le savoir-faire au cœur de son activité.</p><div class="mt-8 flex flex-col sm:flex-row gap-3"><a href="#produits" class="inline-flex justify-center items-center gap-3 bg-[#d9e6ad] text-[#18392b] font-bold px-6 py-4 rounded-full hover:bg-white transition">Découvrir nos produits <i data-lucide="arrow-right" class="size-5"></i></a><a href="#professionnels" class="inline-flex justify-center items-center gap-2 border border-white/50 text-white font-semibold px-6 py-4 rounded-full hover:bg-white/15 transition">Acheter en gros <i data-lucide="arrow-up-right" class="size-4"></i></a></div></div><div class="hidden lg:flex absolute right-6 bottom-6 bg-white/95 backdrop-blur rounded-2xl p-4 items-center gap-3"><span class="size-12 grid place-items-center rounded-xl bg-[#e7edda]"><i data-lucide="wheat" class="size-6"></i></span><div><p class="font-bold text-sm">Directement de la ferme</p><p class="text-xs text-[#526358] mt-1">Une relation de proximité</p></div></div></div></section>
-<section aria-label="Nos services" class="max-w-7xl mx-auto px-5 lg:px-10 py-7"><div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"> 
-<div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"><i data-lucide="sprout" class="size-6 text-[#648343] shrink-0"></i><div><p class="font-bold text-sm">Production locale</p><p class="text-xs text-[#647167] mt-1">Au cœur de notre activité</p></div></div>
-<div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"><i data-lucide="shield-check" class="size-6 text-[#648343] shrink-0"></i><div><p class="font-bold text-sm">Qualité recherchée</p><p class="text-xs text-[#647167] mt-1">Une attention quotidienne</p></div></div>
-<div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"><i data-lucide="package-check" class="size-6 text-[#648343] shrink-0"></i><div><p class="font-bold text-sm">Détail & gros</p><p class="text-xs text-[#647167] mt-1">Selon vos besoins</p></div></div>
-<div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"><i data-lucide="messages-square" class="size-6 text-[#648343] shrink-0"></i><div><p class="font-bold text-sm">Contact direct</p><p class="text-xs text-[#647167] mt-1">Parlons de vos demandes</p></div></div></div></section>
-<section id="produits" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-14 lg:py-20"><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5" data-reveal><div><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">01 / Notre sélection</span><h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Les produits de <span class="text-[#648343]">notre ferme.</span></h2><p class="text-[#58675b] mt-4 max-w-xl leading-relaxed">Découvrez notre sélection agricole et avicole, pour vos besoins du quotidien et vos approvisionnements professionnels.</p></div><a href="#contact" class="inline-flex self-start lg:self-auto items-center gap-2 font-bold text-sm underline underline-offset-4">Une demande particulière ? <i data-lucide="arrow-up-right" class="size-4"></i></a></div>
-<div class="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between"><div id="filters" class="flex flex-wrap gap-2" aria-label="Filtrer les produits"><button data-filter="all" aria-pressed="true" class="rounded-full px-5 py-2.5 text-sm font-bold bg-[#18392b] text-white">Tous</button><button data-filter="volaille" aria-pressed="false" class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]">Volailles</button><button data-filter="oeufs" aria-pressed="false" class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]">Œufs</button><button data-filter="autres" aria-pressed="false" class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]">Autres produits</button></div><label class="flex items-center gap-2 bg-white border border-[#18392b]/15 rounded-full px-4 py-3"><i data-lucide="search" class="size-4 text-[#647167]"></i><input id="search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit" class="min-w-0 w-full sm:w-48 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#648343] rounded"></label></div>
-<div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div><noscript><p class="mt-4">Exemples de produits : poulets de chair, poules pondeuses, œufs frais, poussins et produits agricoles. Activez JavaScript pour consulter les fiches interactives.</p></noscript><p id="empty" hidden class="py-12 text-center text-[#647167]" role="status">Aucun produit ne correspond à votre recherche.</p><p class="mt-5 text-xs text-[#647167]">Sélection illustrative — prix et disponibilités à confirmer auprès de l’exploitation.</p></section>
-<section id="exploitation" class="scroll-mt-24 bg-[#eef0e5] py-14 lg:py-24"><div class="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-center"><div class="relative" data-reveal><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1100&q=82" alt="Paysage agricole et cultures" loading="lazy" class="w-full aspect-[5/4] object-cover rounded-[28px] bg-[#d9e6ad]"><div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-[#18392b] text-white rounded-2xl p-5 sm:max-w-[270px]"><i data-lucide="leaf" class="size-7 text-[#d9e6ad]"></i><p class="font-['Manrope'] font-bold text-xl mt-3">Une passion qui prend racine dans la terre.</p></div></div><div data-reveal><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">02 / Qui sommes-nous ?</span><h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] leading-[1.12] mt-4">Une ferme. <br>Un savoir-faire. <br><span class="text-[#648343]">Une ambition.</span></h2><p class="mt-6 text-[#526358] leading-relaxed">FERMORA est un projet d’exploitation agricole et avicole qui souhaite rapprocher les producteurs et les consommateurs. Notre vocation : proposer des produits adaptés aux besoins des familles et des professionnels.</p><p class="mt-4 text-[#526358] leading-relaxed">De l’élevage à la commercialisation, nous souhaitons bâtir une relation durable avec nos clients, fondée sur la transparence et la proximité.</p><a href="#contact" class="mt-7 inline-flex items-center gap-3 rounded-full bg-[#18392b] text-white px-6 py-4 font-bold hover:bg-[#31563c] transition">Échangeons ensemble <i data-lucide="arrow-right" class="size-5"></i></a></div></div></section>
-<section id="engagements" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24"><div class="text-center max-w-2xl mx-auto" data-reveal><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">03 / Notre démarche</span><h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Cultiver la <span class="text-[#648343]">confiance.</span></h2><p class="mt-4 text-[#58675b]">Des principes qui guident notre ambition au quotidien.</p></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10"><article data-reveal class="bg-white rounded-3xl border border-[#18392b]/10 p-7"><span class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="heart-handshake" class="size-7"></i></span><h3 class="font-['Manrope'] font-extrabold text-xl mt-6">Proximité</h3><p class="mt-3 text-[#58675b] leading-relaxed">Un interlocuteur direct pour comprendre vos besoins et vous orienter vers les produits adaptés.</p></article><article data-reveal class="bg-white rounded-3xl border border-[#18392b]/10 p-7"><span class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="clipboard-check" class="size-7"></i></span><h3 class="font-['Manrope'] font-extrabold text-xl mt-6">Attention à la qualité</h3><p class="mt-3 text-[#58675b] leading-relaxed">La volonté de soigner nos méthodes de travail et les informations communiquées sur chaque produit.</p></article><article data-reveal class="bg-white rounded-3xl border border-[#18392b]/10 p-7 sm:col-span-2 lg:col-span-1"><span class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="handshake" class="size-7"></i></span><h3 class="font-['Manrope'] font-extrabold text-xl mt-6">Relation durable</h3><p class="mt-3 text-[#58675b] leading-relaxed">Construire des échanges de confiance avec les familles, revendeurs et professionnels de la restauration.</p></article></div></section>
-<section id="professionnels" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-24"><div class="rounded-[30px] bg-[#18392b] text-white overflow-hidden grid lg:grid-cols-2"><div class="p-7 sm:p-12 lg:p-14" data-reveal><span class="text-[#d9e6ad] font-bold tracking-[.17em] text-xs uppercase">04 / Espace professionnels</span><h2 class="font-['Manrope'] font-extrabold text-3xl sm:text-5xl tracking-[-.05em] leading-tight mt-4">Vous achetez <span class="text-[#d9e6ad]">en quantité ?</span></h2><p class="text-white/75 leading-relaxed mt-5">Grossistes, restaurants, hôtels, revendeurs : échangeons sur vos volumes, vos besoins et les possibilités d’approvisionnement.</p><div class="mt-6 space-y-3 text-sm"> <p class="flex gap-2 items-center"><i data-lucide="check-circle-2" class="size-5 text-[#d9e6ad]"></i> Demandes de prix personnalisées</p><p class="flex gap-2 items-center"><i data-lucide="check-circle-2" class="size-5 text-[#d9e6ad]"></i> Échanges sur les volumes disponibles</p><p class="flex gap-2 items-center"><i data-lucide="check-circle-2" class="size-5 text-[#d9e6ad]"></i> Conditions à convenir ensemble</p></div><a href="#contact" data-pro class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d9e6ad] text-[#18392b] px-6 py-4 font-bold hover:bg-white transition">Demander un devis <i data-lucide="arrow-right" class="size-5"></i></a></div><img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1100&q=80" alt="Vie de la ferme" loading="lazy" class="w-full h-64 lg:h-full object-cover bg-[#648343]"></div></section>
-<section class="bg-[#eef0e5] py-14 lg:py-20"><div class="max-w-5xl mx-auto px-5 lg:px-10 grid lg:grid-cols-[.8fr_1.2fr] gap-8"><div><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">05 / Questions fréquentes</span><h2 class="font-['Manrope'] font-extrabold text-4xl tracking-[-.055em] mt-3">On vous répond.</h2><p class="text-[#58675b] mt-4">L’essentiel avant de passer votre demande.</p></div><div class="space-y-3">
-<details class="group bg-white rounded-2xl p-5"><summary class="cursor-pointer list-none flex justify-between gap-4 font-bold">Puis-je acheter en petite quantité ?<i data-lucide="plus" class="size-5 shrink-0 group-open:rotate-45 transition"></i></summary><p class="mt-3 text-[#58675b] text-sm leading-relaxed">Contactez-nous pour connaître les quantités minimales applicables à chaque produit.</p></details><details class="group bg-white rounded-2xl p-5"><summary class="cursor-pointer list-none flex justify-between gap-4 font-bold">Comment connaître les prix et disponibilités ?<i data-lucide="plus" class="size-5 shrink-0 group-open:rotate-45 transition"></i></summary><p class="mt-3 text-[#58675b] text-sm leading-relaxed">Sélectionnez le produit qui vous intéresse puis transmettez votre demande. Les prix et stocks sont à confirmer.</p></details><details class="group bg-white rounded-2xl p-5"><summary class="cursor-pointer list-none flex justify-between gap-4 font-bold">Puis-je commander en gros ?<i data-lucide="plus" class="size-5 shrink-0 group-open:rotate-45 transition"></i></summary><p class="mt-3 text-[#58675b] text-sm leading-relaxed">Oui, une demande de devis permet de préciser les volumes souhaités et d’échanger sur les conditions commerciales.</p></details><details class="group bg-white rounded-2xl p-5"><summary class="cursor-pointer list-none flex justify-between gap-4 font-bold">Comment récupérer ma commande ?<i data-lucide="plus" class="size-5 shrink-0 group-open:rotate-45 transition"></i></summary><p class="mt-3 text-[#58675b] text-sm leading-relaxed">Les modalités de retrait ou de livraison éventuelle sont à convenir directement avec l’exploitation.</p></details></div></div></section>
-<section id="contact" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24"><div class="grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20"><div data-reveal><span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">06 / Contact</span><h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Parlons de <span class="text-[#648343]">vos besoins.</span></h2><p class="mt-5 text-[#58675b] leading-relaxed">Une question sur un produit, une demande de prix ou un projet d’approvisionnement ? Préparez votre message en quelques instants.</p><div class="mt-8 flex gap-4 items-center"><span class="size-12 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="map-pin"></i></span><div><p class="font-bold">Côte d’Ivoire</p><p class="text-sm text-[#647167]">Adresse précise à renseigner</p></div></div><div id="directContact" class="mt-6"></div></div><form id="contactForm" class="bg-white rounded-[28px] border border-[#18392b]/10 p-5 sm:p-8 space-y-5"><div class="grid sm:grid-cols-2 gap-4"><label class="text-sm font-bold">Nom complet *<input name="name" required maxlength="100" autocomplete="name" placeholder="Votre nom" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label><label class="text-sm font-bold">Téléphone *<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+225 ..." class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label></div><label class="block text-sm font-bold">Email (facultatif)<input name="email" type="email" maxlength="150" autocomplete="email" placeholder="vous@exemple.ci" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label><div class="grid sm:grid-cols-2 gap-4"><label class="text-sm font-bold">Type de demande<select id="requestType" name="type" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option>Information produit</option><option>Commande en gros / devis</option><option>Autre demande</option></select></label><label class="text-sm font-bold">Produit<select id="productSelect" name="product" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option>Non précisé</option></select></label></div><label class="block text-sm font-bold">Votre message *<textarea name="message" required maxlength="2000" rows="4" placeholder="Précisez les quantités souhaitées et vos besoins…" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></textarea></label><button class="w-full bg-[#18392b] hover:bg-[#31563c] transition text-white rounded-full py-4 px-5 font-bold flex justify-center items-center gap-3" type="submit">Préparer ma demande <i data-lucide="arrow-right" class="size-5"></i></button><p class="text-xs text-[#647167] leading-relaxed">Version de démonstration : aucune donnée n’est envoyée ni enregistrée sur un serveur. Le message peut être copié ou transmis via WhatsApp une fois le numéro configuré.</p><div id="formResult" hidden class="rounded-xl bg-[#eef0e5] p-4 space-y-3" role="status"><p id="resultText" class="text-sm"></p><textarea id="preparedMessage" readonly rows="5" aria-label="Message préparé" class="w-full rounded-lg bg-white p-3 text-sm"></textarea><button type="button" id="copyMessage" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Copier le message</button><a id="sendWhatsApp" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Ouvrir WhatsApp</a></div></form></div></section>
-</main>
-<footer class="bg-[#142f24] text-white"><div class="max-w-7xl mx-auto px-5 lg:px-10 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-9"><div class="lg:col-span-2"><a href="#accueil" class="inline-flex items-center gap-3"><span class="size-11 rounded-2xl bg-[#d9e6ad] text-[#18392b] grid place-items-center"><i data-lucide="sprout" class="size-7"></i></span><span class="font-['Manrope'] font-extrabold text-2xl tracking-tight">FERMORA</span></a><p class="text-white/65 mt-5 max-w-sm leading-relaxed">La qualité prend racine. Une agriculture de proximité, tournée vers les besoins des particuliers et des professionnels.</p></div><div><h3 class="font-bold mb-4">Explorer</h3><div class="flex flex-col gap-3 text-sm text-white/70"><a href="#produits" class="hover:text-white">Nos produits</a><a href="#exploitation" class="hover:text-white">Notre ferme</a><a href="#engagements" class="hover:text-white">Nos engagements</a></div></div><div><h3 class="font-bold mb-4">Nous joindre</h3><div class="flex flex-col gap-3 text-sm text-white/70"><a href="#contact">Contact</a><a href="#professionnels">Achats professionnels</a><button type="button" id="privacyButton" class="text-left hover:text-white">Informations & confidentialité</button></div></div></div><div class="border-t border-white/10"><div class="max-w-7xl mx-auto px-5 lg:px-10 py-5 flex flex-wrap gap-3 justify-between text-xs text-white/60"><span>© <span id="year">2026</span> Fermora. Tous droits réservés.</span><span>Une identité agricole ivoirienne.</span></div></div></footer>
-<dialog id="productDialog" aria-labelledby="dialogTitle" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white text-[#20392b] p-0 backdrop:bg-[#10291e]/70"><div id="dialogContent"></div></dialog>
-<dialog id="privacyDialog" aria-labelledby="privacyTitle" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-6 text-[#20392b] backdrop:bg-[#10291e]/70"><h2 id="privacyTitle" class="font-bold text-xl">Informations & confidentialité</h2><p class="mt-4 text-sm leading-relaxed">Cette maquette ne transmet ni ne conserve les données du formulaire. Les images, polices et ressources externes peuvent générer des requêtes auprès de leurs fournisseurs. Les mentions légales définitives, les coordonnées de l’entreprise et la politique de confidentialité devront être complétées avant publication.</p><form method="dialog"><button class="mt-5 rounded-full bg-[#18392b] text-white px-5 py-3">Fermer</button></form></dialog>
-<button id="backTop" hidden aria-label="Retour en haut" class="fixed bottom-5 right-5 z-30 size-12 rounded-full bg-[#18392b] text-white shadow-lg grid place-items-center border border-white/20"><i data-lucide="arrow-up" class="size-5"></i></button>
-<script>
-// Configuration à remplacer par les coordonnées réelles avant publication.
-const SITE = { whatsapp: '', phone: '', email: '' };
-// Données de démonstration : à injecter depuis NestJS lors de l'intégration SSR.
-const products = [
-{id:'chair',name:'Poulet de chair',category:'volaille',label:'Volaille',unit:'À l’unité',description:'Pour les repas du quotidien et les besoins des professionnels de la restauration.',image:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80'},
-{id:'pondeuse',name:'Poules pondeuses',category:'volaille',label:'Volaille',unit:'À l’unité / en lot',description:'Une offre avicole à découvrir selon vos besoins et les lots disponibles.',image:'https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=800&q=80'},
-{id:'oeufs',name:'Œufs frais',category:'oeufs',label:'Œufs',unit:'Par plateau',description:'Des œufs pour les familles, commerces et professionnels de la restauration.',image:'https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=800&q=80'},
-{id:'poussins',name:'Poussins',category:'volaille',label:'Volaille',unit:'En lot',description:'Pour vos projets d’élevage, selon les conditions et disponibilités à confirmer.',image:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80'},
-{id:'canards',name:'Canards',category:'volaille',label:'Volaille',unit:'À l’unité',description:'Une alternative pour diversifier vos approvisionnements en volaille.',image:'https://images.pexels.com/photos/162140/duckling-birds-yellow-fluffy-162140.jpeg?auto=compress&cs=tinysrgb&w=800'},
-{id:'agri',name:'Produits agricoles',category:'autres',label:'Agriculture',unit:'Selon le produit',description:'Renseignez-vous sur les produits de saison et les possibilités d’approvisionnement.',image:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80'}];
-const $=id=>document.getElementById(id); let category='all'; const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); const icons=()=>window.lucide?.createIcons();
-function render(){const q=normalize($('search').value);const items=products.filter(p=>(category==='all'||p.category===category)&&normalize(p.name+' '+p.label+' '+p.description).includes(q));$('productGrid').innerHTML=items.map(p=>`<article class="group bg-white rounded-[24px] border border-[#18392b]/10 overflow-hidden hover:shadow-lg transition-shadow"><div class="relative overflow-hidden bg-[#e7edda] aspect-[4/3]"><img src="${p.image}" alt="${p.name} — illustration" loading="lazy" class="size-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 bg-white/95 text-[#18392b] text-xs font-bold rounded-full px-3 py-2">${p.label}</span></div><div class="p-5"><div class="flex items-center gap-2 text-xs text-[#647167]"><span class="size-2 rounded-full bg-[#b79b55]"></span> Disponibilité à confirmer</div><h3 class="font-['Manrope'] font-extrabold text-xl mt-3">${p.name}</h3><p class="text-sm text-[#58675b] mt-2 leading-relaxed min-h-11">${p.description}</p><div class="flex items-center justify-between gap-2 border-t border-[#18392b]/10 mt-5 pt-4"><div><p class="font-bold text-[#18392b]">Prix sur demande</p><p class="text-xs text-[#647167] mt-1">${p.unit}</p></div><button data-product="${p.id}" aria-label="Voir ${p.name}" class="size-11 shrink-0 rounded-full bg-[#e7edda] hover:bg-[#18392b] hover:text-white transition grid place-items-center"><i data-lucide="arrow-up-right" class="size-5"></i></button></div></div></article>`).join('');$('empty').hidden=items.length!==0;icons();}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;category=b.dataset.filter;for(const btn of $('filters').querySelectorAll('button')){const active=btn===b;btn.setAttribute('aria-pressed',String(active));btn.className='rounded-full px-5 py-2.5 text-sm font-bold '+(active?'bg-[#18392b] text-white':'border border-[#18392b]/15 hover:bg-[#e7edda]');}render();});$('search').addEventListener('input',render);
-for(const p of products){const o=document.createElement('option');o.textContent=p.name;$('productSelect').append(o);}render();
-$('productGrid').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(!b)return;const p=products.find(p=>p.id===b.dataset.product);$('dialogContent').innerHTML=`<div class="relative"><img src="${p.image}" alt="${p.name}" class="w-full aspect-[16/10] object-cover bg-[#e7edda]"><form method="dialog"><button aria-label="Fermer" class="absolute top-3 right-3 size-10 rounded-full bg-white grid place-items-center"><i data-lucide="x"></i></button></form></div><div class="p-6"><p class="text-xs font-bold text-[#648343] uppercase">${p.label}</p><h2 id="dialogTitle" class="text-3xl font-extrabold mt-2">${p.name}</h2><p class="mt-3 text-[#58675b]">${p.description}</p><p class="mt-4 font-bold">Prix sur demande · ${p.unit}</p><p class="text-xs mt-2 text-[#647167]">Disponibilité à confirmer.</p><button id="requestProduct" class="mt-6 w-full rounded-full bg-[#18392b] text-white font-bold py-4">Demander ce produit</button></div>`;icons();$('productDialog').showModal();$('requestProduct').onclick=()=>{$('productSelect').value=p.name;$('requestType').value='Information produit';$('productDialog').close();location.hash='contact';$('contactForm').querySelector('input').focus({preventScroll:true});};});
-$('menuButton').onclick=()=>{const open=$('mobileMenu').hidden;$('mobileMenu').hidden=!open;$('menuButton').setAttribute('aria-expanded',String(open));$('menuButton').setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');$('menuButton').innerHTML=`<i data-lucide="${open?'x':'menu'}" class="size-6"></i>`;icons();};$('mobileMenu').addEventListener('click',e=>{if(e.target.closest('a'))$('menuButton').click();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mobileMenu').hidden)$('menuButton').click();});
-document.querySelectorAll('[data-pro]').forEach(a=>a.addEventListener('click',()=>{$('requestType').value='Commande en gros / devis';}));
-$('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const msg=`Bonjour Fermora,\n\n${f.get('type')}\nProduit : ${f.get('product')}\nNom : ${f.get('name')}\nTéléphone : ${f.get('phone')}\nEmail : ${f.get('email')||'Non renseigné'}\n\n${f.get('message')}`;$('preparedMessage').value=msg;$('resultText').textContent='Votre message est prêt. Aucun envoi automatique n’a été effectué.';$('formResult').hidden=false;if(/^\d{8,15}$/.test(SITE.whatsapp)){$('sendWhatsApp').href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(msg);$('sendWhatsApp').hidden=false;}});
-$('copyMessage').onclick=async()=>{try{await navigator.clipboard.writeText($('preparedMessage').value);$('resultText').textContent='Message copié.';}catch{$('preparedMessage').select();$('resultText').textContent='Sélectionnez et copiez le message manuellement.';}};
-if(/^\d{8,15}$/.test(SITE.whatsapp)){const a=document.createElement('a');a.href='https://wa.me/'+SITE.whatsapp;a.textContent='Discuter sur WhatsApp';a.className='inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold';a.target='_blank';a.rel='noopener noreferrer';$('directContact').append(a);}
-$('privacyButton').onclick=()=>$('privacyDialog').showModal();$('year').textContent=new Date().getFullYear();window.addEventListener('scroll',()=>{$('backTop').hidden=window.scrollY<650;},{passive:true});$('backTop').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.animate([{opacity:.15,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)',fill:'none'});observer.unobserve(entry.target);}});},{threshold:.12});document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));}
-document.addEventListener('DOMContentLoaded',icons);
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#18392b" />
+    <meta
+      name="description"
+      content="Découvrez Fermora, son exploitation agricole, ses volailles et ses produits. Contactez-nous pour vos besoins en détail ou en gros."
+    />
+    <title>FERMORA — De la ferme à votre table</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+  </head>
+  <body
+    class="bg-[#faf9f4] text-[#20392b] font-['DM_Sans',sans-serif] antialiased selection:bg-[#d9e6ad]"
+  >
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:p-4"
+      >Aller au contenu</a
+    >
+    <div class="bg-[#18392b] text-[#e3e9d9] text-xs">
+      <div
+        class="max-w-7xl mx-auto px-5 lg:px-10 py-2.5 flex justify-center sm:justify-between items-center gap-3"
+      >
+        <span class="flex items-center gap-2"
+          ><i data-lucide="map-pin" class="size-3.5"></i> Production agricole &
+          avicole · Côte d’Ivoire</span
+        ><a
+          href="#contact"
+          class="hidden sm:flex items-center gap-2 hover:text-white"
+          >Particuliers & professionnels
+          <i data-lucide="arrow-up-right" class="size-3.5"></i
+        ></a>
+      </div>
+    </div>
+    <header
+      class="sticky top-0 z-40 bg-[#faf9f4]/95 backdrop-blur border-b border-[#18392b]/10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 lg:px-10 h-[76px] flex items-center justify-between gap-5"
+      >
+        <a
+          href="#accueil"
+          class="flex items-center gap-2.5"
+          aria-label="Fermora, accueil"
+          ><span
+            class="bg-[#18392b] text-[#d9e6ad] rounded-2xl size-11 grid place-items-center"
+            ><i data-lucide="sprout" class="size-7"></i></span
+          ><span
+            class="font-['Manrope'] font-extrabold text-[23px] tracking-[-0.06em] leading-none"
+            >FERMORA<span
+              class="block text-[8px] tracking-[.22em] font-bold mt-1"
+              >AGRICULTURE & ÉLEVAGE</span
+            ></span
+          ></a
+        >
+        <nav
+          aria-label="Navigation principale"
+          class="hidden lg:flex items-center gap-8 text-sm font-semibold"
+        >
+          <a href="#accueil" class="hover:text-[#66833f]">Accueil</a
+          ><a href="#produits" class="hover:text-[#66833f]">Nos produits</a
+          ><a href="#exploitation" class="hover:text-[#66833f]">Notre ferme</a
+          ><a href="#engagements" class="hover:text-[#66833f]"
+            >Nos engagements</a
+          >
+        </nav>
+        <a
+          href="#contact"
+          class="hidden lg:inline-flex items-center gap-2 bg-[#18392b] text-white px-5 py-3 rounded-full text-sm font-bold hover:bg-[#31563c] transition"
+          >Nous contacter <i data-lucide="arrow-up-right" class="size-4"></i
+        ></a>
+        <button
+          id="menuButton"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="lg:hidden size-11 rounded-full border border-[#18392b]/20 grid place-items-center"
+        >
+          <i data-lucide="menu" class="size-6"></i>
+        </button>
+      </div>
+      <nav
+        id="mobileMenu"
+        hidden
+        aria-label="Navigation mobile"
+        class="lg:hidden border-t border-[#18392b]/10 px-5 pb-5 pt-2 bg-[#faf9f4]"
+      >
+        <a class="block py-3 border-b border-black/5" href="#accueil">Accueil</a
+        ><a class="block py-3 border-b border-black/5" href="#produits"
+          >Nos produits</a
+        ><a class="block py-3 border-b border-black/5" href="#exploitation"
+          >Notre ferme</a
+        ><a class="block py-3 border-b border-black/5" href="#engagements"
+          >Nos engagements</a
+        ><a
+          class="block mt-3 p-3 rounded-xl text-center bg-[#18392b] text-white"
+          href="#contact"
+          >Nous contacter</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section
+        id="accueil"
+        class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-7"
+      >
+        <div
+          class="relative min-h-[650px] lg:min-h-[610px] rounded-[28px] lg:rounded-[38px] overflow-hidden bg-[#18392b] isolate flex items-end lg:items-center"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=2000&q=85"
+            alt="Volailles dans un environnement agricole"
+            fetchpriority="high"
+            class="absolute inset-0 size-full object-cover object-center -z-20"
+          />
+          <div
+            class="absolute inset-0 -z-10 bg-gradient-to-t from-[#10291e] via-[#10291e]/75 to-[#10291e]/10 lg:bg-gradient-to-r lg:from-[#10291e]/95 lg:via-[#10291e]/65 lg:to-transparent"
+          ></div>
+          <div class="p-6 sm:p-12 lg:p-16 max-w-[760px] text-white" data-reveal>
+            <div
+              class="inline-flex items-center gap-2 text-xs font-bold tracking-wide bg-white/10 border border-white/25 backdrop-blur-sm rounded-full px-4 py-2 mb-6"
+            >
+              <span
+                class="size-2 rounded-full bg-[#d9e6ad] motion-safe:animate-pulse"
+              ></span>
+              LA TERRE, NOTRE PASSION
+            </div>
+            <h1
+              class="font-['Manrope'] font-extrabold text-[clamp(2.65rem,6.1vw,5.25rem)] tracking-[-.065em] leading-[1.04]"
+            >
+              Le meilleur de la ferme,<br /><span class="text-[#d9e6ad]"
+                >près de chez vous.</span
+              >
+            </h1>
+            <p
+              class="mt-5 text-white/85 text-base sm:text-lg leading-relaxed max-w-lg"
+            >
+              Volailles, œufs et produits agricoles : découvrez une exploitation
+              qui place la qualité, la proximité et le savoir-faire au cœur de
+              son activité.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a
+                href="#produits"
+                class="inline-flex justify-center items-center gap-3 bg-[#d9e6ad] text-[#18392b] font-bold px-6 py-4 rounded-full hover:bg-white transition"
+                >Découvrir nos produits
+                <i data-lucide="arrow-right" class="size-5"></i></a
+              ><a
+                href="#professionnels"
+                class="inline-flex justify-center items-center gap-2 border border-white/50 text-white font-semibold px-6 py-4 rounded-full hover:bg-white/15 transition"
+                >Acheter en gros
+                <i data-lucide="arrow-up-right" class="size-4"></i
+              ></a>
+            </div>
+          </div>
+          <div
+            class="hidden lg:flex absolute right-6 bottom-6 bg-white/95 backdrop-blur rounded-2xl p-4 items-center gap-3"
+          >
+            <span
+              class="size-12 grid place-items-center rounded-xl bg-[#e7edda]"
+              ><i data-lucide="wheat" class="size-6"></i
+            ></span>
+            <div>
+              <p class="font-bold text-sm">Directement de la ferme</p>
+              <p class="text-xs text-[#526358] mt-1">
+                Une relation de proximité
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-label="Nos services"
+        class="max-w-7xl mx-auto px-5 lg:px-10 py-7"
+      >
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"
+          >
+            <i data-lucide="sprout" class="size-6 text-[#648343] shrink-0"></i>
+            <div>
+              <p class="font-bold text-sm">Production locale</p>
+              <p class="text-xs text-[#647167] mt-1">
+                Au cœur de notre activité
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"
+          >
+            <i
+              data-lucide="shield-check"
+              class="size-6 text-[#648343] shrink-0"
+            ></i>
+            <div>
+              <p class="font-bold text-sm">Qualité recherchée</p>
+              <p class="text-xs text-[#647167] mt-1">
+                Une attention quotidienne
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"
+          >
+            <i
+              data-lucide="package-check"
+              class="size-6 text-[#648343] shrink-0"
+            ></i>
+            <div>
+              <p class="font-bold text-sm">Détail & gros</p>
+              <p class="text-xs text-[#647167] mt-1">Selon vos besoins</p>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl border border-[#18392b]/10 bg-white"
+          >
+            <i
+              data-lucide="messages-square"
+              class="size-6 text-[#648343] shrink-0"
+            ></i>
+            <div>
+              <p class="font-bold text-sm">Contact direct</p>
+              <p class="text-xs text-[#647167] mt-1">Parlons de vos demandes</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="produits"
+        class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-14 lg:py-20"
+      >
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-5"
+          data-reveal
+        >
+          <div>
+            <span
+              class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase"
+              >01 / Notre sélection</span
+            >
+            <h2
+              class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3"
+            >
+              Les produits de <span class="text-[#648343]">notre ferme.</span>
+            </h2>
+            <p class="text-[#58675b] mt-4 max-w-xl leading-relaxed">
+              Découvrez notre sélection agricole et avicole, pour vos besoins du
+              quotidien et vos approvisionnements professionnels.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            class="inline-flex self-start lg:self-auto items-center gap-2 font-bold text-sm underline underline-offset-4"
+            >Une demande particulière ?
+            <i data-lucide="arrow-up-right" class="size-4"></i
+          ></a>
+        </div>
+        <div
+          class="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between"
+        >
+          <div
+            id="filters"
+            class="flex flex-wrap gap-2"
+            aria-label="Filtrer les produits"
+          >
+            <button
+              data-filter="all"
+              aria-pressed="true"
+              class="rounded-full px-5 py-2.5 text-sm font-bold bg-[#18392b] text-white"
+            >
+              Tous</button
+            ><button
+              data-filter="volaille"
+              aria-pressed="false"
+              class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]"
+            >
+              Volailles</button
+            ><button
+              data-filter="oeufs"
+              aria-pressed="false"
+              class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]"
+            >
+              Œufs</button
+            ><button
+              data-filter="autres"
+              aria-pressed="false"
+              class="rounded-full px-5 py-2.5 text-sm font-bold border border-[#18392b]/15 hover:bg-[#e7edda]"
+            >
+              Autres produits
+            </button>
+          </div>
+          <label
+            class="flex items-center gap-2 bg-white border border-[#18392b]/15 rounded-full px-4 py-3"
+            ><i data-lucide="search" class="size-4 text-[#647167]"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="Rechercher un produit"
+              aria-label="Rechercher un produit"
+              class="min-w-0 w-full sm:w-48 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#648343] rounded"
+          /></label>
+        </div>
+        <div
+          id="productGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"
+        ></div>
+        <noscript
+          ><p class="mt-4">
+            Exemples de produits : poulets de chair, poules pondeuses, œufs
+            frais, poussins et produits agricoles. Activez JavaScript pour
+            consulter les fiches interactives.
+          </p></noscript
+        >
+        <p
+          id="empty"
+          hidden
+          class="py-12 text-center text-[#647167]"
+          role="status"
+        >
+          Aucun produit ne correspond à votre recherche.
+        </p>
+        <p class="mt-5 text-xs text-[#647167]">
+          Sélection illustrative — prix et disponibilités à confirmer auprès de
+          l’exploitation.
+        </p>
+      </section>
+      <section
+        id="exploitation"
+        class="scroll-mt-24 bg-[#eef0e5] py-14 lg:py-24"
+      >
+        <div
+          class="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-center"
+        >
+          <div class="relative" data-reveal>
+            <img
+              src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1100&q=82"
+              alt="Paysage agricole et cultures"
+              loading="lazy"
+              class="w-full aspect-[5/4] object-cover rounded-[28px] bg-[#d9e6ad]"
+            />
+            <div
+              class="absolute bottom-4 left-4 right-4 sm:right-auto bg-[#18392b] text-white rounded-2xl p-5 sm:max-w-[270px]"
+            >
+              <i data-lucide="leaf" class="size-7 text-[#d9e6ad]"></i>
+              <p class="font-['Manrope'] font-bold text-xl mt-3">
+                Une passion qui prend racine dans la terre.
+              </p>
+            </div>
+          </div>
+          <div data-reveal>
+            <span
+              class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase"
+              >02 / Qui sommes-nous ?</span
+            >
+            <h2
+              class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] leading-[1.12] mt-4"
+            >
+              Une ferme. <br />Un savoir-faire. <br /><span
+                class="text-[#648343]"
+                >Une ambition.</span
+              >
+            </h2>
+            <p class="mt-6 text-[#526358] leading-relaxed">
+              FERMORA est un projet d’exploitation agricole et avicole qui
+              souhaite rapprocher les producteurs et les consommateurs. Notre
+              vocation : proposer des produits adaptés aux besoins des familles
+              et des professionnels.
+            </p>
+            <p class="mt-4 text-[#526358] leading-relaxed">
+              De l’élevage à la commercialisation, nous souhaitons bâtir une
+              relation durable avec nos clients, fondée sur la transparence et
+              la proximité.
+            </p>
+            <a
+              href="#contact"
+              class="mt-7 inline-flex items-center gap-3 rounded-full bg-[#18392b] text-white px-6 py-4 font-bold hover:bg-[#31563c] transition"
+              >Échangeons ensemble
+              <i data-lucide="arrow-right" class="size-5"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section
+        id="engagements"
+        class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24"
+      >
+        <div class="text-center max-w-2xl mx-auto" data-reveal>
+          <span
+            class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase"
+            >03 / Notre démarche</span
+          >
+          <h2
+            class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3"
+          >
+            Cultiver la <span class="text-[#648343]">confiance.</span>
+          </h2>
+          <p class="mt-4 text-[#58675b]">
+            Des principes qui guident notre ambition au quotidien.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+          <article
+            data-reveal
+            class="bg-white rounded-3xl border border-[#18392b]/10 p-7"
+          >
+            <span
+              class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"
+              ><i data-lucide="heart-handshake" class="size-7"></i
+            ></span>
+            <h3 class="font-['Manrope'] font-extrabold text-xl mt-6">
+              Proximité
+            </h3>
+            <p class="mt-3 text-[#58675b] leading-relaxed">
+              Un interlocuteur direct pour comprendre vos besoins et vous
+              orienter vers les produits adaptés.
+            </p>
+          </article>
+          <article
+            data-reveal
+            class="bg-white rounded-3xl border border-[#18392b]/10 p-7"
+          >
+            <span
+              class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"
+              ><i data-lucide="clipboard-check" class="size-7"></i
+            ></span>
+            <h3 class="font-['Manrope'] font-extrabold text-xl mt-6">
+              Attention à la qualité
+            </h3>
+            <p class="mt-3 text-[#58675b] leading-relaxed">
+              La volonté de soigner nos méthodes de travail et les informations
+              communiquées sur chaque produit.
+            </p>
+          </article>
+          <article
+            data-reveal
+            class="bg-white rounded-3xl border border-[#18392b]/10 p-7 sm:col-span-2 lg:col-span-1"
+          >
+            <span
+              class="size-14 rounded-2xl bg-[#e7edda] grid place-items-center"
+              ><i data-lucide="handshake" class="size-7"></i
+            ></span>
+            <h3 class="font-['Manrope'] font-extrabold text-xl mt-6">
+              Relation durable
+            </h3>
+            <p class="mt-3 text-[#58675b] leading-relaxed">
+              Construire des échanges de confiance avec les familles, revendeurs
+              et professionnels de la restauration.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="professionnels"
+        class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-24"
+      >
+        <div
+          class="rounded-[30px] bg-[#18392b] text-white overflow-hidden grid lg:grid-cols-2"
+        >
+          <div class="p-7 sm:p-12 lg:p-14" data-reveal>
+            <span
+              class="text-[#d9e6ad] font-bold tracking-[.17em] text-xs uppercase"
+              >04 / Espace professionnels</span
+            >
+            <h2
+              class="font-['Manrope'] font-extrabold text-3xl sm:text-5xl tracking-[-.05em] leading-tight mt-4"
+            >
+              Vous achetez <span class="text-[#d9e6ad]">en quantité ?</span>
+            </h2>
+            <p class="text-white/75 leading-relaxed mt-5">
+              Grossistes, restaurants, hôtels, revendeurs : échangeons sur vos
+              volumes, vos besoins et les possibilités d’approvisionnement.
+            </p>
+            <div class="mt-6 space-y-3 text-sm">
+              <p class="flex gap-2 items-center">
+                <i
+                  data-lucide="check-circle-2"
+                  class="size-5 text-[#d9e6ad]"
+                ></i>
+                Demandes de prix personnalisées
+              </p>
+              <p class="flex gap-2 items-center">
+                <i
+                  data-lucide="check-circle-2"
+                  class="size-5 text-[#d9e6ad]"
+                ></i>
+                Échanges sur les volumes disponibles
+              </p>
+              <p class="flex gap-2 items-center">
+                <i
+                  data-lucide="check-circle-2"
+                  class="size-5 text-[#d9e6ad]"
+                ></i>
+                Conditions à convenir ensemble
+              </p>
+            </div>
+            <a
+              href="#contact"
+              data-pro
+              class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d9e6ad] text-[#18392b] px-6 py-4 font-bold hover:bg-white transition"
+              >Demander un devis <i data-lucide="arrow-right" class="size-5"></i
+            ></a>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1100&q=80"
+            alt="Vie de la ferme"
+            loading="lazy"
+            class="w-full h-64 lg:h-full object-cover bg-[#648343]"
+          />
+        </div>
+      </section>
+      <section class="bg-[#eef0e5] py-14 lg:py-20">
+        <div
+          class="max-w-5xl mx-auto px-5 lg:px-10 grid lg:grid-cols-[.8fr_1.2fr] gap-8"
+        >
+          <div>
+            <span
+              class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase"
+              >05 / Questions fréquentes</span
+            >
+            <h2
+              class="font-['Manrope'] font-extrabold text-4xl tracking-[-.055em] mt-3"
+            >
+              On vous répond.
+            </h2>
+            <p class="text-[#58675b] mt-4">
+              L’essentiel avant de passer votre demande.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <details class="group bg-white rounded-2xl p-5">
+              <summary
+                class="cursor-pointer list-none flex justify-between gap-4 font-bold"
+              >
+                Puis-je acheter en petite quantité ?<i
+                  data-lucide="plus"
+                  class="size-5 shrink-0 group-open:rotate-45 transition"
+                ></i>
+              </summary>
+              <p class="mt-3 text-[#58675b] text-sm leading-relaxed">
+                Contactez-nous pour connaître les quantités minimales
+                applicables à chaque produit.
+              </p>
+            </details>
+            <details class="group bg-white rounded-2xl p-5">
+              <summary
+                class="cursor-pointer list-none flex justify-between gap-4 font-bold"
+              >
+                Comment connaître les prix et disponibilités ?<i
+                  data-lucide="plus"
+                  class="size-5 shrink-0 group-open:rotate-45 transition"
+                ></i>
+              </summary>
+              <p class="mt-3 text-[#58675b] text-sm leading-relaxed">
+                Sélectionnez le produit qui vous intéresse puis transmettez
+                votre demande. Les prix et stocks sont à confirmer.
+              </p>
+            </details>
+            <details class="group bg-white rounded-2xl p-5">
+              <summary
+                class="cursor-pointer list-none flex justify-between gap-4 font-bold"
+              >
+                Puis-je commander en gros ?<i
+                  data-lucide="plus"
+                  class="size-5 shrink-0 group-open:rotate-45 transition"
+                ></i>
+              </summary>
+              <p class="mt-3 text-[#58675b] text-sm leading-relaxed">
+                Oui, une demande de devis permet de préciser les volumes
+                souhaités et d’échanger sur les conditions commerciales.
+              </p>
+            </details>
+            <details class="group bg-white rounded-2xl p-5">
+              <summary
+                class="cursor-pointer list-none flex justify-between gap-4 font-bold"
+              >
+                Comment récupérer ma commande ?<i
+                  data-lucide="plus"
+                  class="size-5 shrink-0 group-open:rotate-45 transition"
+                ></i>
+              </summary>
+              <p class="mt-3 text-[#58675b] text-sm leading-relaxed">
+                Les modalités de retrait ou de livraison éventuelle sont à
+                convenir directement avec l’exploitation.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section
+        id="contact"
+        class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24"
+      >
+        <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20">
+          <div data-reveal>
+            <span
+              class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase"
+              >06 / Contact</span
+            >
+            <h2
+              class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3"
+            >
+              Parlons de <span class="text-[#648343]">vos besoins.</span>
+            </h2>
+            <p class="mt-5 text-[#58675b] leading-relaxed">
+              Une question sur un produit, une demande de prix ou un projet
+              d’approvisionnement ? Préparez votre message en quelques instants.
+            </p>
+            <div class="mt-8 flex gap-4 items-center">
+              <span
+                class="size-12 rounded-2xl bg-[#e7edda] grid place-items-center"
+                ><i data-lucide="map-pin"></i
+              ></span>
+              <div>
+                <p class="font-bold">Côte d’Ivoire</p>
+                <p class="text-sm text-[#647167]">
+                  Adresse précise à renseigner
+                </p>
+              </div>
+            </div>
+            <div id="directContact" class="mt-6"></div>
+          </div>
+          <form
+            id="contactForm"
+            class="bg-white rounded-[28px] border border-[#18392b]/10 p-5 sm:p-8 space-y-5"
+          >
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="text-sm font-bold"
+                >Nom complet *<input
+                  name="name"
+                  required
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder="Votre nom"
+                  class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]" /></label
+              ><label class="text-sm font-bold"
+                >Téléphone *<input
+                  name="phone"
+                  type="tel"
+                  required
+                  maxlength="30"
+                  autocomplete="tel"
+                  placeholder="+225 ..."
+                  class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"
+              /></label>
+            </div>
+            <label class="block text-sm font-bold"
+              >Email (facultatif)<input
+                name="email"
+                type="email"
+                maxlength="150"
+                autocomplete="email"
+                placeholder="vous@exemple.ci"
+                class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"
+            /></label>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="text-sm font-bold"
+                >Type de demande<select
+                  id="requestType"
+                  name="type"
+                  class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"
+                >
+                  <option>Information produit</option>
+                  <option>Commande en gros / devis</option>
+                  <option>Autre demande</option>
+                </select></label
+              ><label class="text-sm font-bold"
+                >Produit<select
+                  id="productSelect"
+                  name="product"
+                  class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"
+                >
+                  <option>Non précisé</option>
+                </select></label
+              >
+            </div>
+            <label class="block text-sm font-bold"
+              >Votre message *<textarea
+                name="message"
+                required
+                maxlength="2000"
+                rows="4"
+                placeholder="Précisez les quantités souhaitées et vos besoins…"
+                class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"
+              ></textarea></label
+            ><button
+              class="w-full bg-[#18392b] hover:bg-[#31563c] transition text-white rounded-full py-4 px-5 font-bold flex justify-center items-center gap-3"
+              type="submit"
+            >
+              Préparer ma demande
+              <i data-lucide="arrow-right" class="size-5"></i>
+            </button>
+            <p class="text-xs text-[#647167] leading-relaxed">
+              Version de démonstration : aucune donnée n’est envoyée ni
+              enregistrée sur un serveur. Le message peut être copié ou transmis
+              via WhatsApp une fois le numéro configuré.
+            </p>
+            <div
+              id="formResult"
+              hidden
+              class="rounded-xl bg-[#eef0e5] p-4 space-y-3"
+              role="status"
+            >
+              <p id="resultText" class="text-sm"></p>
+              <textarea
+                id="preparedMessage"
+                readonly
+                rows="5"
+                aria-label="Message préparé"
+                class="w-full rounded-lg bg-white p-3 text-sm"
+              ></textarea
+              ><button
+                type="button"
+                id="copyMessage"
+                class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm"
+              >
+                Copier le message</button
+              ><a
+                id="sendWhatsApp"
+                hidden
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm"
+                >Ouvrir WhatsApp</a
+              >
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-[#142f24] text-white">
+      <div
+        class="max-w-7xl mx-auto px-5 lg:px-10 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-9"
+      >
+        <div class="lg:col-span-2">
+          <a href="#accueil" class="inline-flex items-center gap-3"
+            ><span
+              class="size-11 rounded-2xl bg-[#d9e6ad] text-[#18392b] grid place-items-center"
+              ><i data-lucide="sprout" class="size-7"></i></span
+            ><span
+              class="font-['Manrope'] font-extrabold text-2xl tracking-tight"
+              >FERMORA</span
+            ></a
+          >
+          <p class="text-white/65 mt-5 max-w-sm leading-relaxed">
+            La qualité prend racine. Une agriculture de proximité, tournée vers
+            les besoins des particuliers et des professionnels.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Explorer</h3>
+          <div class="flex flex-col gap-3 text-sm text-white/70">
+            <a href="#produits" class="hover:text-white">Nos produits</a
+            ><a href="#exploitation" class="hover:text-white">Notre ferme</a
+            ><a href="#engagements" class="hover:text-white">Nos engagements</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Nous joindre</h3>
+          <div class="flex flex-col gap-3 text-sm text-white/70">
+            <a href="#contact">Contact</a
+            ><a href="#professionnels">Achats professionnels</a
+            ><button
+              type="button"
+              id="privacyButton"
+              class="text-left hover:text-white"
+            >
+              Informations & confidentialité
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div
+          class="max-w-7xl mx-auto px-5 lg:px-10 py-5 flex flex-wrap gap-3 justify-between text-xs text-white/60"
+        >
+          <span
+            >© <span id="year">2026</span> Fermora. Tous droits réservés.</span
+          ><span>Une identité agricole ivoirienne.</span>
+        </div>
+      </div>
+    </footer>
+    <dialog
+      id="productDialog"
+      aria-labelledby="dialogTitle"
+      class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white text-[#20392b] p-0 backdrop:bg-[#10291e]/70"
+    >
+      <div id="dialogContent"></div>
+    </dialog>
+    <dialog
+      id="privacyDialog"
+      aria-labelledby="privacyTitle"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-6 text-[#20392b] backdrop:bg-[#10291e]/70"
+    >
+      <h2 id="privacyTitle" class="font-bold text-xl">
+        Informations & confidentialité
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed">
+        Cette maquette ne transmet ni ne conserve les données du formulaire. Les
+        images, polices et ressources externes peuvent générer des requêtes
+        auprès de leurs fournisseurs. Les mentions légales définitives, les
+        coordonnées de l’entreprise et la politique de confidentialité devront
+        être complétées avant publication.
+      </p>
+      <form method="dialog">
+        <button class="mt-5 rounded-full bg-[#18392b] text-white px-5 py-3">
+          Fermer
+        </button>
+      </form>
+    </dialog>
+    <button
+      id="backTop"
+      hidden
+      aria-label="Retour en haut"
+      class="fixed bottom-5 right-5 z-30 size-12 rounded-full bg-[#18392b] text-white shadow-lg grid place-items-center border border-white/20"
+    >
+      <i data-lucide="arrow-up" class="size-5"></i>
+    </button>
+    <script>
+      // Configuration à remplacer par les coordonnées réelles avant publication.
+      const SITE = { whatsapp: "", phone: "", email: "" };
+      // Données de démonstration : à injecter depuis NestJS lors de l'intégration SSR.
+      const products = [
+        {
+          id: "chair",
+          name: "Poulet de chair",
+          category: "volaille",
+          label: "Volaille",
+          unit: "À l’unité",
+          description:
+            "Pour les repas du quotidien et les besoins des professionnels de la restauration.",
+          image:
+            "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "pondeuse",
+          name: "Poules pondeuses",
+          category: "volaille",
+          label: "Volaille",
+          unit: "À l’unité / en lot",
+          description:
+            "Une offre avicole à découvrir selon vos besoins et les lots disponibles.",
+          image:
+            "https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "oeufs",
+          name: "Œufs frais",
+          category: "oeufs",
+          label: "Œufs",
+          unit: "Par plateau",
+          description:
+            "Des œufs pour les familles, commerces et professionnels de la restauration.",
+          image:
+            "https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "poussins",
+          name: "Poussins",
+          category: "volaille",
+          label: "Volaille",
+          unit: "En lot",
+          description:
+            "Pour vos projets d’élevage, selon les conditions et disponibilités à confirmer.",
+          image:
+            "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "canards",
+          name: "Canards",
+          category: "volaille",
+          label: "Volaille",
+          unit: "À l’unité",
+          description:
+            "Une alternative pour diversifier vos approvisionnements en volaille.",
+          image:
+            "https://images.pexels.com/photos/162140/duckling-birds-yellow-fluffy-162140.jpeg?auto=compress&cs=tinysrgb&w=800",
+        },
+        {
+          id: "agri",
+          name: "Produits agricoles",
+          category: "autres",
+          label: "Agriculture",
+          unit: "Selon le produit",
+          description:
+            "Renseignez-vous sur les produits de saison et les possibilités d’approvisionnement.",
+          image:
+            "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+        },
+      ];
+      const $ = (id) => document.getElementById(id);
+      let category = "all";
+      const normalize = (s) =>
+        s
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      const icons = () => window.lucide?.createIcons();
+      function render() {
+        const q = normalize($("search").value);
+        const items = products.filter(
+          (p) =>
+            (category === "all" || p.category === category) &&
+            normalize(p.name + " " + p.label + " " + p.description).includes(q),
+        );
+        $("productGrid").innerHTML = items
+          .map(
+            (p) =>
+              `<article class="group bg-white rounded-[24px] border border-[#18392b]/10 overflow-hidden hover:shadow-lg transition-shadow"><div class="relative overflow-hidden bg-[#e7edda] aspect-[4/3]"><img src="${p.image}" alt="${p.name} — illustration" loading="lazy" class="size-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 bg-white/95 text-[#18392b] text-xs font-bold rounded-full px-3 py-2">${p.label}</span></div><div class="p-5"><div class="flex items-center gap-2 text-xs text-[#647167]"><span class="size-2 rounded-full bg-[#b79b55]"></span> Disponibilité à confirmer</div><h3 class="font-['Manrope'] font-extrabold text-xl mt-3">${p.name}</h3><p class="text-sm text-[#58675b] mt-2 leading-relaxed min-h-11">${p.description}</p><div class="flex items-center justify-between gap-2 border-t border-[#18392b]/10 mt-5 pt-4"><div><p class="font-bold text-[#18392b]">Prix sur demande</p><p class="text-xs text-[#647167] mt-1">${p.unit}</p></div><button data-product="${p.id}" aria-label="Voir ${p.name}" class="size-11 shrink-0 rounded-full bg-[#e7edda] hover:bg-[#18392b] hover:text-white transition grid place-items-center"><i data-lucide="arrow-up-right" class="size-5"></i></button></div></div></article>`,
+          )
+          .join("");
+        $("empty").hidden = items.length !== 0;
+        icons();
+      }
+      $("filters").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-filter]");
+        if (!b) return;
+        category = b.dataset.filter;
+        for (const btn of $("filters").querySelectorAll("button")) {
+          const active = btn === b;
+          btn.setAttribute("aria-pressed", String(active));
+          btn.className =
+            "rounded-full px-5 py-2.5 text-sm font-bold " +
+            (active
+              ? "bg-[#18392b] text-white"
+              : "border border-[#18392b]/15 hover:bg-[#e7edda]");
+        }
+        render();
+      });
+      $("search").addEventListener("input", render);
+      for (const p of products) {
+        const o = document.createElement("option");
+        o.textContent = p.name;
+        $("productSelect").append(o);
+      }
+      render();
+      $("productGrid").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-product]");
+        if (!b) return;
+        const p = products.find((p) => p.id === b.dataset.product);
+        $("dialogContent").innerHTML =
+          `<div class="relative"><img src="${p.image}" alt="${p.name}" class="w-full aspect-[16/10] object-cover bg-[#e7edda]"><form method="dialog"><button aria-label="Fermer" class="absolute top-3 right-3 size-10 rounded-full bg-white grid place-items-center"><i data-lucide="x"></i></button></form></div><div class="p-6"><p class="text-xs font-bold text-[#648343] uppercase">${p.label}</p><h2 id="dialogTitle" class="text-3xl font-extrabold mt-2">${p.name}</h2><p class="mt-3 text-[#58675b]">${p.description}</p><p class="mt-4 font-bold">Prix sur demande · ${p.unit}</p><p class="text-xs mt-2 text-[#647167]">Disponibilité à confirmer.</p><button id="requestProduct" class="mt-6 w-full rounded-full bg-[#18392b] text-white font-bold py-4">Demander ce produit</button></div>`;
+        icons();
+        $("productDialog").showModal();
+        $("requestProduct").onclick = () => {
+          $("productSelect").value = p.name;
+          $("requestType").value = "Information produit";
+          $("productDialog").close();
+          location.hash = "contact";
+          $("contactForm")
+            .querySelector("input")
+            .focus({ preventScroll: true });
+        };
+      });
+      $("menuButton").onclick = () => {
+        const open = $("mobileMenu").hidden;
+        $("mobileMenu").hidden = !open;
+        $("menuButton").setAttribute("aria-expanded", String(open));
+        $("menuButton").setAttribute(
+          "aria-label",
+          open ? "Fermer le menu" : "Ouvrir le menu",
+        );
+        $("menuButton").innerHTML =
+          `<i data-lucide="${open ? "x" : "menu"}" class="size-6"></i>`;
+        icons();
+      };
+      $("mobileMenu").addEventListener("click", (e) => {
+        if (e.target.closest("a")) $("menuButton").click();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("mobileMenu").hidden)
+          $("menuButton").click();
+      });
+      document.querySelectorAll("[data-pro]").forEach((a) =>
+        a.addEventListener("click", () => {
+          $("requestType").value = "Commande en gros / devis";
+        }),
+      );
+      $("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const msg = `Bonjour Fermora,\n\n${f.get("type")}\nProduit : ${f.get("product")}\nNom : ${f.get("name")}\nTéléphone : ${f.get("phone")}\nEmail : ${f.get("email") || "Non renseigné"}\n\n${f.get("message")}`;
+        $("preparedMessage").value = msg;
+        $("resultText").textContent =
+          "Votre message est prêt. Aucun envoi automatique n’a été effectué.";
+        $("formResult").hidden = false;
+        if (/^\d{8,15}$/.test(SITE.whatsapp)) {
+          $("sendWhatsApp").href =
+            "https://wa.me/" +
+            SITE.whatsapp +
+            "?text=" +
+            encodeURIComponent(msg);
+          $("sendWhatsApp").hidden = false;
+        }
+      });
+      $("copyMessage").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText($("preparedMessage").value);
+          $("resultText").textContent = "Message copié.";
+        } catch {
+          $("preparedMessage").select();
+          $("resultText").textContent =
+            "Sélectionnez et copiez le message manuellement.";
+        }
+      };
+      if (/^\d{8,15}$/.test(SITE.whatsapp)) {
+        const a = document.createElement("a");
+        a.href = "https://wa.me/" + SITE.whatsapp;
+        a.textContent = "Discuter sur WhatsApp";
+        a.className =
+          "inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        $("directContact").append(a);
+      }
+      $("privacyButton").onclick = () => $("privacyDialog").showModal();
+      $("year").textContent = new Date().getFullYear();
+      window.addEventListener(
+        "scroll",
+        () => {
+          $("backTop").hidden = window.scrollY < 650;
+        },
+        { passive: true },
+      );
+      $("backTop").onclick = () =>
+        window.scrollTo({
+          top: 0,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+      if (
+        "IntersectionObserver" in window &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.animate(
+                  [
+                    { opacity: 0.15, transform: "translateY(22px)" },
+                    { opacity: 1, transform: "translateY(0)" },
+                  ],
+                  {
+                    duration: 650,
+                    easing: "cubic-bezier(.2,.7,.2,1)",
+                    fill: "none",
+                  },
+                );
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document
+          .querySelectorAll("[data-reveal]")
+          .forEach((el) => observer.observe(el));
+      }
+      document.addEventListener("DOMContentLoaded", icons);
+    </script>
+  </body>
+</html>

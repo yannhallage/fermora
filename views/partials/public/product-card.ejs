@@ -1,15 +1,49 @@
-<article class="group bg-white rounded-[24px] border border-[#18392b]/10 overflow-hidden hover:shadow-lg transition-shadow">
+<article
+  class="group bg-white rounded-[24px] border border-[#18392b]/10 overflow-hidden hover:shadow-lg transition-shadow"
+>
   <div class="relative overflow-hidden bg-[#e7edda] aspect-[4/3]">
-    <img src="<%= product.image %>" alt="<%= product.name %> — illustration" loading="lazy" class="size-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500">
-    <span class="absolute top-3 left-3 bg-white/95 text-[#18392b] text-xs font-bold rounded-full px-3 py-2"><%= product.category.name %></span>
+    <img
+      src="<%= product.image %>"
+      alt="<%= product.name %> — illustration"
+      loading="lazy"
+      class="size-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"
+    />
+    <span
+      class="absolute top-3 left-3 bg-white/95 text-[#18392b] text-xs font-bold rounded-full px-3 py-2"
+      ><%= product.category.name %></span
+    >
   </div>
   <div class="p-5">
-    <div class="flex items-center gap-2 text-xs text-[#647167]"><span class="size-2 rounded-full bg-[#b79b55]"></span> Disponibilité à confirmer</div>
-    <h3 class="font-['Manrope'] font-extrabold text-xl mt-3"><%= product.name %></h3>
-    <p class="text-sm text-[#58675b] mt-2 leading-relaxed min-h-11"><%= product.description %></p>
-    <div class="flex items-center justify-between gap-2 border-t border-[#18392b]/10 mt-5 pt-4">
-      <div><p class="font-bold text-[#18392b]">Prix sur demande</p><p class="text-xs text-[#647167] mt-1"><%= product.unit %></p></div>
-      <button type="button" data-product-open data-product-name="<%= product.name %>" data-product-label="<%= product.category.name %>" data-product-description="<%= product.description %>" data-product-unit="<%= product.unit %>" data-product-image="<%= product.image %>" aria-label="Voir <%= product.name %>" class="size-11 shrink-0 rounded-full bg-[#e7edda] hover:bg-[#18392b] hover:text-white transition grid place-items-center"><i data-lucide="arrow-up-right" class="size-5"></i></button>
+    <div class="flex items-center gap-2 text-xs text-[#647167]">
+      <span class="size-2 rounded-full bg-[#b79b55]"></span> Disponibilité à
+      confirmer
+    </div>
+    <h3 class="font-['Manrope'] font-extrabold text-xl mt-3">
+      <%= product.name %>
+    </h3>
+    <p class="text-sm text-[#58675b] mt-2 leading-relaxed min-h-11">
+      <%= product.description %>
+    </p>
+    <div
+      class="flex items-center justify-between gap-2 border-t border-[#18392b]/10 mt-5 pt-4"
+    >
+      <div>
+        <p class="font-bold text-[#18392b]">Prix sur demande</p>
+        <p class="text-xs text-[#647167] mt-1"><%= product.unit %></p>
+      </div>
+      <button
+        type="button"
+        data-product-open
+        data-product-name="<%= product.name %>"
+        data-product-label="<%= product.category.name %>"
+        data-product-description="<%= product.description %>"
+        data-product-unit="<%= product.unit %>"
+        data-product-image="<%= product.image %>"
+        aria-label="Voir <%= product.name %>"
+        class="size-11 shrink-0 rounded-full bg-[#e7edda] hover:bg-[#18392b] hover:text-white transition grid place-items-center"
+      >
+        <i data-lucide="arrow-up-right" class="size-5"></i>
+      </button>
     </div>
   </div>
 </article>
