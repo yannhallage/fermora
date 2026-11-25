@@ -2,3 +2,43 @@
 
 @source "../../views/**/*.ejs";
 @source "../js/**/*.js";
+
+.admin-modal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 180ms ease, transform 180ms ease, display 180ms allow-discrete;
+  transition-behavior: allow-discrete;
+}
+
+.admin-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.admin-modal::backdrop {
+  background-color: transparent;
+  transition: background-color 180ms ease;
+  transition-behavior: allow-discrete;
+}
+
+.admin-modal[open]::backdrop {
+  background-color: rgb(16 41 30 / 60%);
+}
+
+@starting-style {
+  .admin-modal[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  .admin-modal[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-modal,
+  .admin-modal::backdrop {
+    transition: none;
+  }
+}

@@ -7,7 +7,10 @@ import { securityHeaders } from "./config/security.js";
 import { publicController } from "./modules/public/public.controller.js";
 import { routes } from "./routes/index.js";
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const projectRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 const publicDirectory = path.join(projectRoot, "public");
 
 export const app = express();

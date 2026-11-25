@@ -26,6 +26,7 @@ pnpm typecheck  # Vérification TypeScript
 pnpm lint       # ESLint
 pnpm test       # Tests HTTP SSR
 pnpm admin:first-user # Créer le premier propriétaire, après les migrations Supabase
+pnpm categories:seed  # Initialiser les trois catégories du catalogue
 ```
 
 Copier `.env.example` vers `.env` pour configurer le serveur et les clés Supabase. Les étapes d’application des migrations et de création du premier propriétaire sont dans [docs/AUTH_SETUP.md](docs/AUTH_SETUP.md).
@@ -38,6 +39,6 @@ Le schéma Prisma indicatif est disponible dans `prisma/schema.prisma`. L’appl
 
 ## État fonctionnel
 
-La page d’accueil et les filtres de la sélection sont rendus par Express/EJS. Les six produits proviennent temporairement du serveur et restent illustratifs ; prix, stocks, coordonnées, contact persistant et administration ne sont pas activés. Le formulaire de démonstration prépare un message dans le navigateur, sans l’envoyer ni l’enregistrer.
+La page publique et son rendu initial sont alimentés depuis Supabase. Elle n’affiche que les produits publiés avec un prix fixe en XOF; les filtres et la recherche utilisent un GET JSON et montrent des skeletons pendant le chargement. Le formulaire de contact reste une démonstration locale.
 
-Le code Supabase Auth et le shell administratif sont présents, mais restent indisponibles tant que le schéma distant et le compte OWNER ne sont pas configurés. Les migrations SQL locales comprennent les tables auth et les tables métier initiales ; elles ne sont pas encore appliquées au projet distant. Les pages admin affichent des états vides plutôt que les données fictives de la maquette. Les opérations CRUD restent à implémenter.
+L’admin Produits permet uniquement l’ajout (prix et photo obligatoires, publication immédiate) et la suppression définitive avec confirmation. Les autres sections admin restent des pages de présentation. Le bucket `fermora-products` est créé par la migration `202611250003_product_storage.sql`; cette nouvelle migration doit encore être appliquée au projet Supabase lié. Les migrations `202611250001` et `202611250002` sont déjà appliquées.

@@ -1,6 +1,10 @@
 import helmet from "helmet";
 import { env } from "./env.js";
 
+const supabaseImageOrigin = env.SUPABASE_URL
+  ? new URL(env.SUPABASE_URL).origin
+  : null;
+
 export const securityHeaders = helmet({
   contentSecurityPolicy: {
     directives: {
@@ -15,6 +19,7 @@ export const securityHeaders = helmet({
         "data:",
         "https://images.unsplash.com",
         "https://images.pexels.com",
+        ...(supabaseImageOrigin ? [supabaseImageOrigin] : []),
       ],
       objectSrc: ["'none'"],
       scriptSrc: ["'self'", "https://unpkg.com"],

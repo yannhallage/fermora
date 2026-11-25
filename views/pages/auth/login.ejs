@@ -1,8 +1,8 @@
 <section class="max-w-md mx-auto">
   <div class="text-center mb-7"><span class="mx-auto size-14 rounded-2xl bg-[#18392b] text-[#d9e6ad] grid place-items-center"><i data-lucide="sprout" class="size-7"></i></span><h1 class="font-['Manrope'] text-3xl font-extrabold tracking-tight mt-4">Connexion administrateur</h1><p class="text-sm text-[#657568] mt-2">Accédez à l’espace de gestion FERMORA.</p></div>
-  <% if (errorMessage) { %><div role="alert" class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><%= errorMessage %></div><% } %>
-  <% if (infoMessage) { %><div role="status" class="mb-4 rounded-xl border border-[#d9e6ad] bg-[#eaf2df] px-4 py-3 text-sm text-[#41632d]"><%= infoMessage %></div><% } %>
-  <% if (!authConfigured) { %><div role="status" class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Supabase n’est pas encore configuré. Renseignez les variables serveur indiquées dans <code>.env.example</code> pour activer la connexion.</div><% } %>
+  <% if (typeof errorMessage !== "undefined" && errorMessage) { %><div role="alert" class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><%= errorMessage %></div><% } %>
+  <% if (typeof infoMessage !== "undefined" && infoMessage) { %><div role="status" class="mb-4 rounded-xl border border-[#d9e6ad] bg-[#eaf2df] px-4 py-3 text-sm text-[#41632d]"><%= infoMessage %></div><% } %>
+  <% if (typeof authConfigured !== "undefined" && !authConfigured) { %><div role="status" class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Supabase n’est pas encore configuré. Renseignez les variables serveur indiquées dans <code>.env.example</code> pour activer la connexion.</div><% } %>
   <form method="post" action="/admin/login" class="bg-white border border-[#e2e7dd] rounded-2xl p-5 sm:p-7 space-y-5">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <label class="block text-sm font-semibold">Adresse email<input name="email" type="email" required maxlength="254" autocomplete="username" value="<%= email %>" placeholder="vous@exemple.ci" class="w-full rounded-xl border border-[#dfe5d9] bg-white px-3.5 py-3 text-sm outline-none focus:ring-2 focus:ring-[#648343]/50 mt-1.5 font-normal"></label>
