@@ -121,8 +121,25 @@ function submittedEmail(request: Request): string {
 }
 
 export const authController = {
-  loginForm(_request: Request, response: Response): void {
-    const updated = _request.query.updated === "1";
+  async loginForm(request: Request, response: Response): Promise<void> {
+    const sessionId = readRequestCookie(request, adminSessionCookieName);
+    if (sessionId) {
+      try {
+        const context = await authService.resolveSession(sessionId);
+        if (context?.flow === "admin") {
+          response.redirect(303, "/admin/dashboard");
+          return;
+        }
+        if (context?.flow === "recovery") {
+          response.redirect(303, "/admin/set-password");
+          return;
+        }
+      } catch {
+        clearAdminSessionCookie(response);
+      }
+    }
+
+    const updated = request.query.updated === "1";
     renderAuthPage(response, "pages/auth/login", "Connexion — FERMORA", {
       ...(updated
         ? { infoMessage: "Le mot de passe a été mis à jour. Connectez-vous à nouveau." }

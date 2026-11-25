@@ -6,3 +6,4 @@ dist/
 public/css/app.css
 coverage/
 *.log
+supabase/.temp/

@@ -8,5 +8,5 @@ export const appConfig = {
   url: env.APP_URL.replace(/\/$/, ""),
   phone: "",
   email: "",
-  whatsappNumber: "",
+  whatsappNumber: "225747170370",
 };

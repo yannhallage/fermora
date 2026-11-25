@@ -1,0 +1,96 @@
+<%- include('../../partials/admin/page-heading', { title: adminPage.title, description: adminPage.description }) %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm text-[#657568]"><%= products.length %> produit<%= products.length === 1 ? '' : 's' %></p>
+  <button type="button" data-modal-open="addProductDialog" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18392b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#2d513a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#648343]">
+    <i data-lucide="plus" class="size-4"></i> Ajouter un produit
+  </button>
+</div>
+
+<% if (productStatusMessage) { %>
+  <p class="mb-5 rounded-xl border border-[#b5d2a1] bg-[#eef6e8] px-4 py-3 text-sm font-semibold text-[#31563c]" role="status"><%= productStatusMessage %></p>
+<% } %>
+<% if (productFormError) { %>
+  <p class="mb-5 rounded-xl border border-[#e7b8ae] bg-[#fff0ed] px-4 py-3 text-sm font-semibold text-[#8a3425]" role="alert"><%= productFormError %></p>
+<% } %>
+
+<section class="overflow-hidden rounded-2xl border border-[#e2e7dd] bg-white" aria-labelledby="productsListHeading">
+  <div class="border-b border-[#edf0e9] px-5 py-4"><h2 id="productsListHeading" class="font-bold">Catalogue</h2></div>
+  <% if (products.length > 0) { %>
+    <ul class="divide-y divide-[#edf0e9]">
+      <% products.forEach((product) => { %>
+        <li class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+          <img src="<%= product.image || '/images/product-placeholder.svg' %>" alt="<%= product.imageAlt %>" class="size-20 shrink-0 rounded-xl bg-[#e7edda] object-cover">
+          <div class="min-w-0 flex-1">
+            <h3 class="truncate font-bold"><%= product.name %></h3>
+            <p class="mt-1 text-sm text-[#657568]"><%= product.category.name %> · <%= product.unit %></p>
+            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-[#18392b]"><%= product.priceLabel || 'Sans prix' %></span>
+              <span class="rounded-full bg-[#f1f3ed] px-2.5 py-1 text-[#657568]"><%= product.publicationStatus === 'PUBLISHED' ? 'Publié' : product.publicationStatus === 'ARCHIVED' ? 'Archivé' : 'Brouillon' %></span>
+            </div>
+          </div>
+          <button type="button" data-delete-product data-product-id="<%= product.id %>" data-product-name="<%= product.name %>" aria-label="Supprimer <%= product.name %>" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#e6c4bd] px-4 py-2.5 text-sm font-semibold text-[#8a3425] transition hover:bg-[#fff0ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a44936] sm:self-center">
+            <i data-lucide="trash-2" class="size-4"></i> Supprimer
+          </button>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <div class="px-5 py-14 text-center">
+      <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-[#eaf2df] text-[#41632d]"><i data-lucide="package-open" class="size-6"></i></span>
+      <h3 class="mt-4 font-bold">Aucun produit pour le moment</h3>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#657568]">Ajoutez votre premier produit pour le publier sur le site.</p>
+    </div>
+  <% } %>
+</section>
+
+<dialog id="addProductDialog" data-admin-modal data-auto-open="<%= productFormError ? 'true' : 'false' %>" aria-labelledby="addProductTitle" class="admin-modal m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-3xl bg-white p-0 text-[#18392b] shadow-2xl backdrop:bg-[#10291e]/60">
+  <div class="flex items-start justify-between gap-4 border-b border-[#edf0e9] p-5 sm:p-7">
+    <div><p class="text-xs font-bold uppercase tracking-[.15em] text-[#648343]">Catalogue</p><h2 id="addProductTitle" class="mt-2 font-['Manrope'] text-2xl font-extrabold">Ajouter un produit</h2><p class="mt-2 text-sm text-[#657568]">Le produit sera publié dès que l’image sera enregistrée.</p></div>
+    <button type="button" data-modal-close aria-label="Fermer" class="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1f3ed] transition hover:bg-[#e7edda]"><i data-lucide="x" class="size-5"></i></button>
+  </div>
+  <form method="post" action="/admin/produits" enctype="multipart/form-data" class="space-y-5 p-5 sm:p-7">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="block text-sm font-semibold">Nom du produit *<input name="name" required minlength="2" maxlength="120" value="<%= formValues.name || '' %>" autocomplete="off" class="mt-2 block w-full rounded-xl border border-[#dfe5d9] px-4 py-3 font-normal outline-none focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20"></label>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="block text-sm font-semibold">Catégorie *<select name="category_id" required class="mt-2 block w-full rounded-xl border border-[#dfe5d9] bg-white px-4 py-3 font-normal outline-none focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20"><option value="">Choisir une catégorie</option><% categories.forEach((category) => { %><option value="<%= category.id %>" <%= formValues.category_id === category.id ? 'selected' : '' %>><%= category.name %></option><% }) %></select></label>
+      <label class="block text-sm font-semibold">Prix (FCFA) *<input name="price_amount" type="number" required min="1" step="1" inputmode="numeric" value="<%= formValues.price_amount || '' %>" class="mt-2 block w-full rounded-xl border border-[#dfe5d9] px-4 py-3 font-normal outline-none focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20"></label>
+    </div>
+    <div data-image-upload>
+      <p class="text-sm font-semibold">Photo du produit *</p>
+      <input name="image" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" data-image-input>
+      <div data-image-dropzone role="button" tabindex="0" class="mt-2 flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#dfe5d9] bg-[#fcfdf9] px-5 py-8 text-center transition hover:border-[#648343] hover:bg-[#f6f8f1]">
+        <span data-upload-empty class="flex flex-col items-center">
+          <span class="grid size-12 place-items-center rounded-full bg-[#eef3e7] text-[#41632d]"><i data-lucide="cloud-upload" class="size-6"></i></span>
+          <span class="mt-4 font-bold">Choisissez une image ou glissez-la ici.</span>
+          <span class="mt-1 text-xs text-[#657568]">JPEG, PNG ou WebP · 5 Mo maximum</span>
+          <button type="button" data-browse-image class="mt-5 rounded-xl border border-[#dfe5d9] bg-white px-5 py-2.5 text-sm font-bold shadow-sm">Parcourir</button>
+        </span>
+        <span data-upload-preview hidden class="flex flex-col items-center">
+          <img data-upload-preview-image alt="" class="size-24 rounded-2xl object-cover shadow-sm">
+          <span data-upload-file-name class="mt-3 max-w-xs truncate text-sm font-bold"></span>
+          <button type="button" data-clear-image class="mt-3 text-xs font-semibold text-[#8a3425] underline underline-offset-4">Retirer l’image</button>
+        </span>
+      </div>
+    </div>
+    <label class="block text-sm font-semibold">Description (facultative)<textarea name="description" maxlength="1000" rows="3" class="mt-2 block w-full rounded-xl border border-[#dfe5d9] px-4 py-3 font-normal outline-none focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20"><%= formValues.description || '' %></textarea></label>
+    <% if (categories.length === 0) { %><p class="rounded-xl bg-[#fff6dc] px-4 py-3 text-sm text-[#67551c]">Initialisez les catégories avec la commande <code>pnpm categories:seed</code> avant d’ajouter un produit.</p><% } %>
+    <div class="flex flex-col-reverse justify-end gap-3 border-t border-[#edf0e9] pt-5 sm:flex-row">
+      <button type="button" data-modal-close class="rounded-xl border border-[#dfe5d9] px-5 py-3 text-sm font-semibold transition hover:bg-[#f5f6f1]">Annuler</button>
+      <button type="submit" <%= categories.length === 0 ? 'disabled' : '' %> class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18392b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#2d513a] disabled:cursor-not-allowed disabled:opacity-50"><span data-button-label>Ajouter et publier</span><span data-button-spinner hidden class="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="deleteProductDialog" data-admin-modal aria-labelledby="deleteProductTitle" class="admin-modal m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-0 text-[#18392b] shadow-2xl backdrop:bg-[#10291e]/60">
+  <div class="p-6 sm:p-7">
+    <div class="grid size-12 place-items-center rounded-2xl bg-[#fff0ed] text-[#8a3425]"><i data-lucide="triangle-alert" class="size-6"></i></div>
+    <h2 id="deleteProductTitle" class="mt-5 font-['Manrope'] text-xl font-extrabold">Supprimer ce produit ?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-[#657568]">La suppression de <strong data-delete-product-name class="text-[#18392b]"></strong> est définitive. Les demandes déjà reçues conserveront leur récapitulatif.</p>
+    <form method="post" action="/admin/produits" data-delete-product-form class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="button" data-modal-close class="rounded-xl border border-[#dfe5d9] px-5 py-3 text-sm font-semibold transition hover:bg-[#f5f6f1]">Annuler</button>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#9a3b2c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7e3024]"><span data-button-label>Supprimer</span><span data-button-spinner hidden class="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span></button>
+    </form>
+  </div>
+</dialog>

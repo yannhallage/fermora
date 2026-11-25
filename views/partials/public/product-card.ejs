@@ -1,10 +1,11 @@
 <article
+  data-product-id="<%= product.id %>"
   class="group bg-white rounded-[24px] border border-[#18392b]/10 overflow-hidden hover:shadow-lg transition-shadow"
 >
   <div class="relative overflow-hidden bg-[#e7edda] aspect-[4/3]">
     <img
-      src="<%= product.image %>"
-      alt="<%= product.name %> — illustration"
+      src="<%= product.image || '/images/product-placeholder.svg' %>"
+      alt="<%= product.imageAlt %>"
       loading="lazy"
       class="size-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"
     />
@@ -28,7 +29,7 @@
       class="flex items-center justify-between gap-2 border-t border-[#18392b]/10 mt-5 pt-4"
     >
       <div>
-        <p class="font-bold text-[#18392b]">Prix sur demande</p>
+        <p class="font-bold text-[#18392b]"><%= product.priceLabel || 'Prix indisponible' %></p>
         <p class="text-xs text-[#647167] mt-1"><%= product.unit %></p>
       </div>
       <button
@@ -39,6 +40,8 @@
         data-product-description="<%= product.description %>"
         data-product-unit="<%= product.unit %>"
         data-product-image="<%= product.image %>"
+        data-product-alt="<%= product.imageAlt %>"
+        data-product-price="<%= product.priceLabel || '' %>"
         aria-label="Voir <%= product.name %>"
         class="size-11 shrink-0 rounded-full bg-[#e7edda] hover:bg-[#18392b] hover:text-white transition grid place-items-center"
       >

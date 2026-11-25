@@ -9,6 +9,11 @@ const optionalSecret = z.preprocess(
   (value: unknown) => (value === "" ? undefined : value),
   z.string().min(1).optional(),
 );
+const storageBucket = z
+  .string()
+  .trim()
+  .min(1)
+  .default("fermora");
 
 const environmentSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -17,6 +22,7 @@ const environmentSchema = z.object({
   SUPABASE_URL: optionalUrl,
   SUPABASE_PUBLISHABLE_KEY: optionalSecret,
   SUPABASE_SECRET_KEY: optionalSecret,
+  SUPABASE_STORAGE_BUCKET: storageBucket,
   SESSION_SECRET: z.preprocess(
     (value: unknown) => (value === "" ? undefined : value),
     z.string().min(32).optional(),

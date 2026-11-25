@@ -1,0 +1,306 @@
+// Prisma ORM 6.13+ reference mapping for the public tables.
+// SQL migrations remain canonical: checks, triggers, partial indexes, and the
+// profiles.id -> auth.users.id FK are defined there. Supabase owns auth.users.
+// Do not use Prisma Migrate/db push against this reference schema yet.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["public"]
+}
+
+model Profile {
+  id             String         @id @db.Uuid
+  fullName       String         @default("") @map("full_name")
+  role           String         @db.Text
+  isActive       Boolean        @default(true) @map("is_active")
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime       @default(now()) @map("updated_at") @db.Timestamptz(6)
+  adminSessions  AdminSession[]
+  createdMedia   MediaAsset[]   @relation("MediaCreator")
+  createdProducts Product[]     @relation("ProductCreator")
+  updatedSettings SiteSetting[] @relation("SettingUpdater")
+  auditEvents    AuditLog[]     @relation("AuditActor")
+
+  // id also references auth.users(id) in the SQL migration; Supabase manages that table.
+  @@map("profiles")
+  @@schema("public")
+}
+
+model AdminSession {
+  sessionHash      String   @id @map("session_hash") @db.Text
+  userId           String   @map("user_id") @db.Uuid
+  encryptedPayload String   @map("encrypted_payload") @db.Text
+  iv               String   @db.Text
+  authTag          String   @map("auth_tag") @db.Text
+  flow             String   @db.Text
+  accessExpiresAt  DateTime @map("access_expires_at") @db.Timestamptz(6)
+  sessionExpiresAt DateTime @map("session_expires_at") @db.Timestamptz(6)
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  profile          Profile  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId])
+  @@index([sessionExpiresAt])
+  @@map("admin_sessions")
+  @@schema("public")
+}
+
+model MediaAsset {
+  id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  storageBucket  String          @map("storage_bucket") @db.Text
+  storagePath    String          @map("storage_path") @db.Text
+  originalName   String          @map("original_name") @db.Text
+  mimeType       String          @map("mime_type") @db.Text
+  byteSize       BigInt          @map("byte_size")
+  width          Int?
+  height         Int?
+  altText        String          @default("") @map("alt_text") @db.Text
+  visibility     String          @default("PRIVATE") @db.Text
+  createdBy      String?         @map("created_by") @db.Uuid
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @map("updated_at") @db.Timestamptz(6)
+  createdByProfile Profile?      @relation("MediaCreator", fields: [createdBy], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productImages  ProductImage[]
+  siteSections   SiteSection[]   @relation("SectionImage")
+  galleryItems   GalleryItem[]   @relation("GalleryImage")
+
+  @@unique([storageBucket, storagePath])
+  @@map("media_assets")
+  @@schema("public")
+}
+
+model Category {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String    @db.Text
+  slug         String    @unique @db.Text
+  description  String    @default("") @db.Text
+  displayOrder Int       @default(0) @map("display_order")
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  products     Product[]
+
+  @@map("categories")
+  @@schema("public")
+}
+
+model Product {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  categoryId        String          @map("category_id") @db.Uuid
+  name              String          @db.Text
+  slug              String          @unique @db.Text
+  reference         String?         @unique @db.Text
+  shortDescription  String          @default("") @map("short_description") @db.Text
+  description       String          @default("") @db.Text
+  priceAmount       BigInt?         @map("price_amount")
+  oldPriceAmount    BigInt?         @map("old_price_amount")
+  pricingType       String          @default("ON_REQUEST") @map("pricing_type") @db.Text
+  currency          String          @default("XOF") @db.Char(3)
+  saleUnit          String          @default("unité") @map("sale_unit") @db.Text
+  minimumQuantity   Decimal         @default(1) @map("minimum_quantity") @db.Decimal(12, 3)
+  stockQuantity     Decimal?        @map("stock_quantity") @db.Decimal(12, 3)
+  lowStockThreshold Decimal?        @map("low_stock_threshold") @db.Decimal(12, 3)
+  availability      String          @default("ON_REQUEST") @db.Text
+  publicationStatus String          @default("DRAFT") @map("publication_status") @db.Text
+  isFeatured        Boolean         @default(false) @map("is_featured")
+  displayOrder      Int             @default(0) @map("display_order")
+  seoTitle          String?         @map("seo_title") @db.Text
+  seoDescription    String?         @map("seo_description") @db.Text
+  publishedAt      DateTime?       @map("published_at") @db.Timestamptz(6)
+  createdBy         String?         @map("created_by") @db.Uuid
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime        @default(now()) @map("updated_at") @db.Timestamptz(6)
+  category          Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdByProfile  Profile?        @relation("ProductCreator", fields: [createdBy], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  images            ProductImage[]
+  attributes        ProductAttribute[]
+  quoteRequests     QuoteRequest[]
+
+  @@index([categoryId, publicationStatus, displayOrder])
+  @@index([availability])
+  @@map("products")
+  @@schema("public")
+}
+
+model ProductImage {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId    String     @map("product_id") @db.Uuid
+  mediaAssetId String     @map("media_asset_id") @db.Uuid
+  altText      String     @default("") @map("alt_text") @db.Text
+  displayOrder Int        @default(0) @map("display_order")
+  isPrimary    Boolean    @default(false) @map("is_primary")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([productId, mediaAssetId])
+  @@index([productId, displayOrder])
+  // SQL also enforces one primary image per product with a partial unique index.
+  @@map("product_images")
+  @@schema("public")
+}
+
+model ProductAttribute {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  productId      String   @map("product_id") @db.Uuid
+  attributeKey   String   @map("attribute_key") @db.Text
+  attributeValue String   @map("attribute_value") @db.Text
+  displayOrder   Int      @default(0) @map("display_order")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([productId, attributeKey])
+  @@index([productId, displayOrder])
+  @@map("product_attributes")
+  @@schema("public")
+}
+
+model SiteSetting {
+  settingKey       String   @id @map("setting_key") @db.Text
+  valueText        String   @default("") @map("value_text") @db.Text
+  description      String   @default("") @db.Text
+  updatedBy        String?  @map("updated_by") @db.Uuid
+  updatedAt        DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  updatedByProfile Profile? @relation("SettingUpdater", fields: [updatedBy], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@map("site_settings")
+  @@schema("public")
+}
+
+model SitePage {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  pageKey           String        @unique @map("page_key") @db.Text
+  title             String        @db.Text
+  metaDescription   String        @default("") @map("meta_description") @db.Text
+  publicationStatus String        @default("DRAFT") @map("publication_status") @db.Text
+  isIndexable       Boolean       @default(true) @map("is_indexable")
+  publishedAt       DateTime?     @map("published_at") @db.Timestamptz(6)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
+  sections          SiteSection[]
+
+  @@map("site_pages")
+  @@schema("public")
+}
+
+model SiteSection {
+  id                 String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  pageId             String      @map("page_id") @db.Uuid
+  sectionKey         String      @map("section_key") @db.Text
+  eyebrow            String      @default("") @db.Text
+  heading            String      @default("") @db.Text
+  body               String      @default("") @db.Text
+  imageAssetId       String?     @map("image_asset_id") @db.Uuid
+  imageAltText       String      @default("") @map("image_alt_text") @db.Text
+  callToActionLabel  String      @default("") @map("call_to_action_label") @db.Text
+  callToActionUrl    String      @default("") @map("call_to_action_url") @db.Text
+  displayOrder       Int         @default(0) @map("display_order")
+  isEnabled          Boolean     @default(true) @map("is_enabled")
+  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime    @default(now()) @map("updated_at") @db.Timestamptz(6)
+  page               SitePage    @relation(fields: [pageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  image              MediaAsset? @relation("SectionImage", fields: [imageAssetId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, displayOrder])
+  @@map("site_sections")
+  @@schema("public")
+}
+
+model GalleryItem {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  mediaAssetId String     @map("media_asset_id") @db.Uuid
+  title        String     @default("") @db.Text
+  caption      String     @default("") @db.Text
+  altText      String     @default("") @map("alt_text") @db.Text
+  displayOrder Int        @default(0) @map("display_order")
+  isPublished  Boolean    @default(false) @map("is_published")
+  publishedAt  DateTime?  @map("published_at") @db.Timestamptz(6)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
+  mediaAsset   MediaAsset @relation("GalleryImage", fields: [mediaAssetId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([displayOrder])
+  @@map("gallery_items")
+  @@schema("public")
+}
+
+model FaqItem {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  question     String   @db.Text
+  answer       String   @db.Text
+  displayOrder Int      @default(0) @map("display_order")
+  isPublished  Boolean  @default(false) @map("is_published")
+  publishedAt  DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([displayOrder])
+  @@map("faq_items")
+  @@schema("public")
+}
+
+model QuoteRequest {
+  id                      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerName            String   @map("customer_name") @db.Text
+  phone                   String   @db.Text
+  email                   String?  @db.Text
+  productId               String?  @map("product_id") @db.Uuid
+  productNameSnapshot     String   @map("product_name_snapshot") @db.Text
+  productReferenceSnapshot String? @map("product_reference_snapshot") @db.Text
+  saleUnitSnapshot        String   @map("sale_unit_snapshot") @db.Text
+  priceAmountSnapshot     BigInt?  @map("price_amount_snapshot")
+  requestedQuantity      Decimal  @map("requested_quantity") @db.Decimal(12, 3)
+  customerType            String   @map("customer_type") @db.Text
+  location                String   @default("") @db.Text
+  additionalInformation   String   @default("") @map("additional_information") @db.Text
+  status                  String   @default("NEW") @db.Text
+  consent                 Boolean  @default(false)
+  createdAt               DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  product                 Product? @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([status, createdAt])
+  @@map("quote_requests")
+  @@schema("public")
+}
+
+model ContactMessage {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerName String  @map("customer_name") @db.Text
+  phone       String   @db.Text
+  email       String?  @db.Text
+  subject     String   @db.Text
+  message     String   @db.Text
+  consent     Boolean  @default(false)
+  status      String   @default("NEW") @db.Text
+  readAt      DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+  @@map("contact_messages")
+  @@schema("public")
+}
+
+model AuditLog {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String   @db.Text
+  entityType String   @map("entity_type") @db.Text
+  entityId   String?  @map("entity_id") @db.Uuid
+  metadata   Json     @default("{}") @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  actor      Profile? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@map("audit_logs")
+  @@schema("public")
+}
