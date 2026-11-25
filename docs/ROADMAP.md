@@ -2,7 +2,7 @@
 
 - [x] P00 — Audit du dépôt et de `index.html`.
 - [x] P01 — Fondations Express/TypeScript/EJS, Tailwind local, rendu SSR de la landing page et ressources statiques.
-- [~] P02 — Schéma local d’authentification et migration RLS préparés ; aucun accès projet ni migration distante.
+- [~] P02 — Schéma local d’authentification et tables métier initiales avec RLS préparés ; migration distante en attente de liaison au bon projet.
 - [~] P03 — Flux auth, sessions serveur et protections codés ; configuration et validation d’un vrai projet Supabase requises.
 - [ ] P04 — Catalogue dynamique, catégories et fiches produit.
 - [~] P05 — Maquette admin convertie en shell SSR et pages protégées ; CRUD attend les repositories Supabase.

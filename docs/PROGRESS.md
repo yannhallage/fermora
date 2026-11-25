@@ -14,8 +14,9 @@ Fondations Express, TypeScript strict, EJS et Tailwind local ajoutées. Les rout
 ## P02/P03/P05 — En cours
 
 - Copie intacte de la maquette admin dans `references/admin.html`; navigation et pages SSR reprennent son design, sans les données fictives ni le stockage `localStorage`.
-- Migration locale d’authentification préparée pour `profiles` et `admin_sessions`. Aucune migration distante exécutée.
+- Migrations locales préparées pour `profiles`, `admin_sessions` et le schéma métier initial. Aucune migration distante exécutée.
+- Script `pnpm admin:first-user` préparé : création interactive du premier utilisateur Auth et de son profil OWNER.
 - Connexion, déconnexion, récupération et changement de mot de passe côté serveur ; cookie opaque HttpOnly et jetons chiffrés en base.
 - Pages admin protégées par profil actif OWNER/ADMIN. Aucune inscription publique.
-- À faire pour activer l’auth : fournir les variables du projet Supabase, appliquer la migration selon le workflow choisi, créer le profil OWNER et configurer le template de récupération email.
+- À faire pour activer l’auth : lier le CLI au bon projet, appliquer les migrations, créer le premier OWNER et configurer le template de récupération email.
 - Les pages du catalogue, des demandes, messages et CMS affichent des états vides jusqu’à l’implémentation des repositories CRUD. La maquette contenait des données fictives localStorage qui ne sont pas utilisées.
