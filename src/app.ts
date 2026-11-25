@@ -34,3 +34,5 @@ app.use(
 app.use(routes);
 app.use(publicController.notFound);
 app.use(publicController.error);
+
+export default app;
