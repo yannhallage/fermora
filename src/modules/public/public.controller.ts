@@ -28,8 +28,12 @@ export const publicController = {
     const parsedQuery = homeQuerySchema.safeParse(request.query);
     const query = parsedQuery.success
       ? {
-          ...(parsedQuery.data.categorie ? { category: parsedQuery.data.categorie } : {}),
-          ...(parsedQuery.data.recherche ? { search: parsedQuery.data.recherche } : {}),
+          ...(parsedQuery.data.categorie
+            ? { category: parsedQuery.data.categorie }
+            : {}),
+          ...(parsedQuery.data.recherche
+            ? { search: parsedQuery.data.recherche }
+            : {}),
         }
       : {};
 
@@ -71,7 +75,12 @@ export const publicController = {
     );
   },
 
-  error(error: unknown, _request: Request, response: Response, next: NextFunction): void {
+  error(
+    error: unknown,
+    _request: Request,
+    response: Response,
+    next: NextFunction,
+  ): void {
     if (response.headersSent) {
       next(error);
       return;

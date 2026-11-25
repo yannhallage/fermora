@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr-CI">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#18392b">
+  <title><%= meta.title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="min-h-screen bg-[#f5f6f1] text-[#18392b] font-['DM_Sans',sans-serif] antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-[#18392b]/10">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-8 py-4">
+        <a href="/" class="flex items-center gap-3" aria-label="FERMORA, accueil">
+          <span class="size-10 rounded-xl bg-[#18392b] text-[#d9e6ad] grid place-items-center"><i data-lucide="sprout"></i></span>
+          <span><span class="block font-['Manrope'] font-extrabold tracking-[.12em] text-lg"><%= siteName %></span><span class="block text-xs text-[#657568]">Administration</span></span>
+        </a>
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold hover:underline"><i data-lucide="arrow-left" class="size-4"></i><span>Retour au site</span></a>
+      </div>
+    </header>
+    <main id="main" class="flex-1 max-w-7xl w-full mx-auto px-4 py-10 sm:px-8 sm:py-14" tabindex="-1">
+      <%- include('../' + page) %>
+    </main>
+    <footer class="px-5 py-6 text-xs text-[#657568] text-center"><%= siteName %> Administration</footer>
+  </div>
+</body>
+</html>
