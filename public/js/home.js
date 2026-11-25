@@ -22,7 +22,6 @@ if (menuButton instanceof HTMLButtonElement && mobileMenu instanceof HTMLElement
 }
 
 const productDialog = document.getElementById("productDialog");
-const productSelect = document.getElementById("productSelect");
 const requestType = document.getElementById("requestType");
 
 if (productDialog instanceof HTMLDialogElement) {
@@ -58,12 +57,15 @@ if (productDialog instanceof HTMLDialogElement) {
 
   const requestProductButton = productDialog.querySelector("[data-request-product]");
   requestProductButton?.addEventListener("click", () => {
-    if (productSelect instanceof HTMLSelectElement) productSelect.value = selectedProductName;
-    if (requestType instanceof HTMLSelectElement) requestType.value = "Information produit";
-    productDialog.close();
-    window.location.hash = "contact";
-    const firstInput = document.querySelector("#contactForm input");
-    if (firstInput instanceof HTMLElement) firstInput.focus({ preventScroll: true });
+    const message = [
+      "Bonjour Fermora,",
+      "",
+      "Je souhaite avoir plus d’informations sur ce produit :",
+      `Produit : ${selectedProductName}`,
+      `Prix : ${dialogPrice instanceof HTMLElement ? dialogPrice.textContent : ""}`,
+      `Catégorie : ${dialogLabel instanceof HTMLElement ? dialogLabel.textContent : ""}`,
+    ].join("\n");
+    window.location.href = `https://wa.me/225747170370?text=${encodeURIComponent(message)}`;
   });
 }
 

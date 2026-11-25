@@ -17,40 +17,21 @@
   <div class="min-h-screen flex flex-col">
     <header class="bg-white border-b border-[#18392b]/10">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-8 py-4">
-        <div class="flex items-center gap-3">
-          <button id="adminMenuButton" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="adminNavigation" class="lg:hidden size-10 rounded-xl border border-[#dfe5d9] grid place-items-center"><i data-lucide="menu" class="size-5"></i></button>
-          <a href="/admin/dashboard" class="flex items-center gap-3">
-            <span class="size-10 rounded-xl bg-[#18392b] text-[#d9e6ad] grid place-items-center"><i data-lucide="sprout"></i></span>
-            <span><span class="block font-['Manrope'] font-extrabold tracking-[.12em] text-lg"><%= siteName %></span><span class="block text-xs text-[#657568]">Administration</span></span>
-          </a>
-        </div>
+        <a href="/admin/dashboard" class="flex items-center gap-3">
+          <span class="size-10 rounded-xl bg-[#18392b] text-[#d9e6ad] grid place-items-center"><i data-lucide="sprout"></i></span>
+          <span><span class="block font-['Manrope'] font-extrabold tracking-[.12em] text-lg"><%= siteName %></span><span class="block text-xs text-[#657568]">Administration</span></span>
+        </a>
         <div class="flex items-center gap-4">
           <span class="hidden sm:block max-w-48 truncate text-xs text-[#657568]" title="<%= admin.email %>"><%= admin.email %></span>
           <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold hover:underline"><i data-lucide="external-link" class="size-4"></i><span>Voir le site</span></a>
+          <form method="post" action="/admin/logout">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-[#dfe5d9] px-3.5 py-2.5 text-sm font-semibold text-[#657568] transition hover:border-[#e6c4bd] hover:bg-[#fff0ed] hover:text-[#8a3425]"><i data-lucide="log-out" class="size-4"></i><span class="hidden sm:inline">Se déconnecter</span></button>
+          </form>
         </div>
       </div>
     </header>
-    <div class="max-w-7xl w-full mx-auto flex-1 grid lg:grid-cols-[230px_minmax(0,1fr)] gap-5 lg:gap-8 p-4 sm:p-7 lg:p-8">
-      <aside id="adminNavigation" class="hidden lg:block self-start bg-white border border-[#e2e7dd] rounded-2xl p-3" aria-label="Navigation administrative">
-        <nav class="space-y-5">
-          <% navigation.forEach((group) => { %>
-            <div>
-              <h2 class="px-3 mb-2 text-[11px] font-bold text-[#819084] uppercase tracking-[.12em]"><%= group.group %></h2>
-              <ul class="space-y-1">
-                <% group.items.forEach((item) => { %>
-                  <li><a href="/admin/<%= item.section %>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition <%= activeSection === item.section ? 'bg-[#eaf2df] text-[#18392b]' : 'text-[#657568] hover:bg-[#f5f6f1] hover:text-[#18392b]' %>" <% if (activeSection === item.section) { %>aria-current="page"<% } %>><i data-lucide="<%= item.icon %>" class="size-4 shrink-0"></i><span><%= item.label %></span></a></li>
-                <% }) %>
-              </ul>
-            </div>
-          <% }) %>
-          <form method="post" action="/admin/logout" class="border-t border-[#edf0e9] pt-3">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button type="submit" class="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#657568] hover:bg-[#f5f6f1] hover:text-[#18392b]"><i data-lucide="log-out" class="size-4"></i><span>Se déconnecter</span></button>
-          </form>
-        </nav>
-      </aside>
-      <main id="adminMain" class="min-w-0" tabindex="-1"><%- include('../' + page) %></main>
-    </div>
+    <main id="adminMain" class="mx-auto min-w-0 w-full max-w-7xl flex-1 p-4 sm:p-7 lg:p-8" tabindex="-1"><%- include('../' + page) %></main>
     <footer class="px-5 py-6 text-xs text-[#657568] text-center"><%= siteName %> Administration · <%= currentYear %></footer>
   </div>
 </body>

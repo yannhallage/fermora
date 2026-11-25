@@ -71,8 +71,16 @@ async function renderProducts(
 }
 
 export const adminController = {
-  dashboard(_request: Request, response: Response): void {
-    renderSection(response, "dashboard");
+  async dashboard(_request: Request, response: Response, next: NextFunction): Promise<void> {
+    try {
+      const catalog = await productService.getAdminCatalog();
+      renderSection(response, "dashboard", {
+        categories: catalog.categories,
+        products: catalog.products,
+      });
+    } catch (error) {
+      next(error);
+    }
   },
   async products(request: Request, response: Response, next: NextFunction): Promise<void> {
     const status = typeof request.query.status === "string" ? statusMessages[request.query.status] : undefined;

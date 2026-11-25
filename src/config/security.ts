@@ -17,6 +17,7 @@ export const securityHeaders = helmet({
       imgSrc: [
         "'self'",
         "data:",
+        "blob:",
         "https://images.unsplash.com",
         "https://images.pexels.com",
         ...(supabaseImageOrigin ? [supabaseImageOrigin] : []),
