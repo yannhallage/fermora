@@ -92,7 +92,9 @@
         </span>
       </div>
     </div>
-    <label class="block text-sm font-semibold">Description (facultative)<textarea name="description" maxlength="1000" rows="3" class="<%= inputClass %>"><%= v.description || '' %></textarea></label>
+    <% if (!isAdd) { %>
+    <input type="hidden" name="description">
+    <% } %>
     <% if (categories.length === 0) { %><p class="rounded-xl bg-[#fff6dc] px-4 py-3 text-sm text-[#67551c]">Initialisez les catégories avec la commande <code>pnpm categories:seed</code> avant d’ajouter un produit.</p><% } %>
     <div class="flex flex-col-reverse justify-end gap-2.5 border-t border-[#edf0e9] pt-4 sm:flex-row">
       <button type="button" data-modal-close class="rounded-xl border border-[#dfe5d9] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#f5f6f1]">Annuler</button>
