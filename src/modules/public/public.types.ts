@@ -1,17 +1,7 @@
-export type ProductCategory = {
-  slug: string;
-  name: string;
-};
+import type { ProductCatalogItem, ProductCategory } from "../products/product.types.js";
 
-export type PublicProduct = {
-  id: string;
-  name: string;
-  slug: string;
-  category: ProductCategory;
-  unit: string;
-  description: string;
-  image: string;
-};
+export type PublicProduct = Omit<ProductCatalogItem, "priceAmount"> & { priceAmount: number };
+export type { ProductCategory };
 
 export type HomeQuery = {
   category?: string;

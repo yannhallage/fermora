@@ -1,28 +1,60 @@
+<%
+  const wa = site.whatsappNumber;
+  const waLink = (text) => `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+  const quickMessages = [
+    { icon: 'package', label: 'Information produit', text: 'Bonjour Fermora, je souhaite avoir des informations sur vos produits.' },
+    { icon: 'truck', label: 'Commande en gros / devis', text: 'Bonjour Fermora, je souhaite obtenir un devis pour une commande en gros.' },
+    { icon: 'message-circle', label: 'Autre demande', text: 'Bonjour Fermora, j’ai une question.' },
+  ];
+%>
 <section id="contact" class="scroll-mt-24 max-w-7xl mx-auto px-5 lg:px-10 py-16 lg:py-24">
-  <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20">
+  <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-10 lg:gap-20 items-center">
     <div data-reveal>
       <span class="text-[#648343] font-bold tracking-[.17em] text-xs uppercase">06 / Contact</span>
       <h2 class="font-['Manrope'] font-extrabold text-4xl sm:text-5xl tracking-[-.055em] mt-3">Parlons de <span class="text-[#648343]">vos besoins.</span></h2>
-      <p class="mt-5 text-[#58675b] leading-relaxed">Une question sur un produit, une demande de prix ou un projet d’approvisionnement ? Préparez votre message en quelques instants.</p>
+      <p class="mt-5 text-[#58675b] leading-relaxed">Une question sur un produit, une demande de prix ou un projet d’approvisionnement ? Écrivez-nous directement sur WhatsApp, nous vous répondons rapidement.</p>
       <div class="mt-8 flex gap-4 items-center"><span class="size-12 rounded-2xl bg-[#e7edda] grid place-items-center"><i data-lucide="map-pin"></i></span><div><p class="font-bold">Côte d’Ivoire</p><p class="text-sm text-[#647167]">Adresse précise à renseigner</p></div></div>
-      <% if (site.phone) { %><div class="mt-6"><a href="tel:<%= site.phone %>" class="inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold">Appeler Fermora</a></div><% } %>
-      <% if (site.whatsappNumber) { %><div class="mt-6"><a href="https://wa.me/<%= site.whatsappNumber %>" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full bg-[#18392b] text-white px-5 py-3 font-bold">Discuter sur WhatsApp</a></div><% } %>
+      <% const callNumber = site.phone || (wa ? `+${wa}` : ''); %>
+      <% if (callNumber) { %>
+      <a href="tel:<%= callNumber %>" class="group mt-6 flex items-center gap-4 rounded-2xl border border-[#18392b]/10 bg-white p-4 transition hover:border-[#648343]/40 hover:shadow-md">
+        <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#18392b] text-[#d9e6ad]"><i data-lucide="phone-call" class="size-5"></i></span>
+        <span class="flex-1">
+          <span class="block text-sm text-[#647167]">Vous préférez appeler ? Contactez-nous directement</span>
+          <span class="block font-['Manrope'] text-xl font-extrabold tracking-tight"><%= site.whatsappNumberLabel || callNumber %></span>
+        </span>
+        <i data-lucide="arrow-up-right" class="size-5 text-[#648343] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+      </a>
+      <% } %>
     </div>
-    <form id="contactForm" method="post" action="/contact" data-whatsapp="<%= site.whatsappNumber %>" class="bg-white rounded-[28px] border border-[#18392b]/10 p-5 sm:p-8 space-y-5">
-      <div class="grid sm:grid-cols-2 gap-4">
-        <label class="text-sm font-bold">Nom complet *<input name="name" required maxlength="100" autocomplete="name" placeholder="Votre nom" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
-        <label class="text-sm font-bold">Téléphone *<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+225 ..." class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
+
+    <% if (wa) { %>
+    <div class="relative overflow-hidden rounded-[28px] bg-[#18392b] p-6 sm:p-9 text-white">
+      <div class="absolute -right-16 -top-16 size-56 rounded-full border-[36px] border-white/5 pointer-events-none"></div>
+      <div class="relative">
+        <div class="flex items-center gap-3">
+          <span class="grid size-12 place-items-center rounded-2xl bg-white"><img src="/images/whatsapp.png" alt="" aria-hidden="true" width="28" height="28" class="size-7"></span>
+          <div><p class="font-['Manrope'] text-xl font-extrabold">Contact via WhatsApp</p><p class="text-sm text-white/70">Réponse rapide, sans formulaire.</p></div>
+        </div>
+
+        <p class="mt-7 text-xs font-bold uppercase tracking-[.15em] text-[#d9e6ad]">Choisissez votre demande</p>
+        <ul class="mt-3 space-y-2.5">
+          <% quickMessages.forEach((q) => { %>
+            <li>
+              <a href="<%= waLink(q.text) %>" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3.5 ring-1 ring-white/10 transition hover:bg-white/10 hover:ring-[#25d366]/60">
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10"><i data-lucide="<%= q.icon %>" class="size-4"></i></span>
+                <span class="flex-1 font-semibold"><%= q.label %></span>
+                <i data-lucide="arrow-up-right" class="size-4 text-white/60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"></i>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+
+        <a href="https://wa.me/<%= wa %>" target="_blank" rel="noopener noreferrer" class="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#25d366] px-5 py-4 font-bold text-[#0b2a1a] transition hover:bg-[#3ee07a]">
+          <span class="grid size-7 place-items-center rounded-full bg-white"><img src="/images/whatsapp.png" alt="" aria-hidden="true" width="18" height="18" class="size-[18px]"></span> Discuter sur WhatsApp
+        </a>
+        <p class="mt-4 text-center text-xs text-white/60">Vous serez redirigé vers WhatsApp. Aucune donnée n’est enregistrée sur ce site.</p>
       </div>
-      <label class="block text-sm font-bold">Email (facultatif)<input name="email" type="email" maxlength="150" autocomplete="email" placeholder="vous@exemple.ci" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></label>
-      <div class="grid sm:grid-cols-2 gap-4">
-        <label class="text-sm font-bold">Type de demande<select id="requestType" name="type" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option>Information produit</option><option>Commande en gros / devis</option><option>Autre demande</option></select></label>
-        <label class="text-sm font-bold">Produit<select id="productSelect" name="product" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-3 py-3 font-normal"><option value="">Non précisé</option><% contactProducts.forEach((product) => { %><option value="<%= product.name %>"><%= product.name %></option><% }) %></select></label>
-      </div>
-      <label class="block text-sm font-bold">Votre message *<textarea name="message" required maxlength="2000" rows="4" placeholder="Précisez les quantités souhaitées et vos besoins…" class="mt-2 block w-full rounded-xl border border-[#18392b]/20 px-4 py-3 font-normal focus:outline-2 focus:outline-[#648343]"></textarea></label>
-      <button class="w-full bg-[#18392b] hover:bg-[#31563c] transition text-white rounded-full py-4 px-5 font-bold flex justify-center items-center gap-3" type="submit">Préparer ma demande <i data-lucide="arrow-right" class="size-5"></i></button>
-      <p class="text-xs text-[#647167] leading-relaxed">Version de démonstration : aucune donnée n’est envoyée ni enregistrée sur un serveur. Le message peut être copié ou transmis via WhatsApp une fois le numéro configuré.</p>
-      <noscript><p class="rounded-xl bg-[#eef0e5] p-4 text-sm">La préparation locale du message requiert JavaScript. Le formulaire serveur n’est pas encore activé et aucune donnée ne sera enregistrée.</p></noscript>
-      <div id="formResult" hidden class="rounded-xl bg-[#eef0e5] p-4 space-y-3" role="status"><p id="resultText" class="text-sm"></p><textarea id="preparedMessage" readonly rows="5" aria-label="Message préparé" class="w-full rounded-lg bg-white p-3 text-sm"></textarea><button type="button" id="copyMessage" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Copier le message</button><a id="sendWhatsApp" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#18392b] px-4 py-2 text-white text-sm">Ouvrir WhatsApp</a></div>
-    </form>
+    </div>
+    <% } %>
   </div>
 </section>

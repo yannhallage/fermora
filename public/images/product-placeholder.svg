@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Photo de produit indisponible</title>
+  <rect width="800" height="600" fill="#e7edda"/>
+  <path d="M400 180c-46 0-83 37-83 83 0 15 4 30 12 42h142c8-12 12-27 12-42 0-46-37-83-83-83Z" fill="#648343" opacity=".72"/>
+  <path d="M265 430c18-72 69-108 135-108s117 36 135 108H265Z" fill="#18392b" opacity=".78"/>
+  <path d="M370 260c-44-34-92-19-103 16 35 16 71 7 103-16Zm60 0c44-34 92-19 103 16-35 16-71 7-103-16Z" fill="#d9e6ad"/>
+</svg>

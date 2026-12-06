@@ -3,6 +3,8 @@ import { appConfig } from "../../config/app.config.js";
 import { env } from "../../config/env.js";
 import { homeQuerySchema } from "./public.schemas.js";
 import { publicService } from "./public.service.js";
+import { settingsService } from "../settings/settings.service.js";
+import type { HomeViewModel } from "./public.types.js";
 
 function renderPage(
   response: Response,
@@ -24,7 +26,7 @@ function renderPage(
 }
 
 export const publicController = {
-  home(request: Request, response: Response): void {
+  async home(request: Request, response: Response, next: NextFunction): Promise<void> {
     const parsedQuery = homeQuerySchema.safeParse(request.query);
     const query = parsedQuery.success
       ? {
@@ -37,18 +39,55 @@ export const publicController = {
         }
       : {};
 
-    response.render("layouts/public", {
-      ...publicService.getHomePage(query),
-      currentYear: new Date().getFullYear(),
-      meta: {
-        canonical: `${appConfig.url}/`,
-        description:
-          "Découvrez Fermora, son exploitation agricole, ses volailles et ses produits. Contactez-nous pour vos besoins en détail ou en gros.",
-        title: "FERMORA — De la ferme à votre table",
-      },
-      page: "pages/public/home",
-      site: appConfig,
-    });
+    let homePage: HomeViewModel;
+    let catalogueUnavailable = false;
+    try {
+      homePage = await publicService.getHomePage(query);
+    } catch (error) {
+      console.error("Catalogue public indisponible", error);
+      homePage = publicService.emptyHomePage(query);
+      catalogueUnavailable = true;
+    }
+
+    const site = await settingsService.getPublicSite();
+    try {
+      response.render("layouts/public", {
+        ...homePage,
+        catalogueUnavailable,
+        currentYear: new Date().getFullYear(),
+        meta: {
+          canonical: `${appConfig.url}/`,
+          description:
+            "Découvrez Fermora, son exploitation agricole, ses volailles et ses produits. Contactez-nous pour vos besoins en détail ou en gros.",
+          title: "FERMORA — De la ferme à votre table",
+        },
+        page: "pages/public/home",
+        site,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async products(request: Request, response: Response): Promise<void> {
+    const parsedQuery = homeQuerySchema.safeParse(request.query);
+    if (!parsedQuery.success) {
+      response.status(400).json({ error: "Paramètres de recherche invalides." });
+      return;
+    }
+    const query = {
+      ...(parsedQuery.data.categorie ? { category: parsedQuery.data.categorie } : {}),
+      ...(parsedQuery.data.recherche ? { search: parsedQuery.data.recherche } : {}),
+    };
+
+    try {
+      const result = await publicService.getHomePage(query);
+      response.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
+      response.json(result);
+    } catch (error) {
+      console.error("Chargement asynchrone du catalogue impossible", error);
+      response.status(503).json({ error: "Le catalogue est temporairement indisponible." });
+    }
   },
 
   contactUnavailable(_request: Request, response: Response): void {

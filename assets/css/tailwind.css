@@ -2,3 +2,135 @@
 
 @source "../../views/**/*.ejs";
 @source "../js/**/*.js";
+
+/* ---------- Menu mobile (public) ---------- */
+.mobile-menu:not([hidden]) {
+  transform-origin: top;
+  animation: mobile-menu-in 280ms cubic-bezier(.16, 1, .3, 1);
+}
+.mobile-menu:not([hidden]) > * { animation: mobile-menu-item-in 320ms cubic-bezier(.16, 1, .3, 1) both; }
+.mobile-menu:not([hidden]) > :nth-child(2) { animation-delay: 40ms; }
+.mobile-menu:not([hidden]) > :nth-child(3) { animation-delay: 80ms; }
+.mobile-menu:not([hidden]) > :nth-child(4) { animation-delay: 120ms; }
+.mobile-menu:not([hidden]) > :nth-child(5) { animation-delay: 160ms; }
+.mobile-menu:not([hidden]) > :nth-child(6) { animation-delay: 200ms; }
+.mobile-menu.is-closing { animation: mobile-menu-out 180ms ease-in forwards; }
+.mobile-menu.is-closing > * { animation: none; }
+@keyframes mobile-menu-in { from { opacity: 0; transform: translateY(-8px) scaleY(.96); } to { opacity: 1; transform: none; } }
+@keyframes mobile-menu-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-8px) scaleY(.96); } }
+@keyframes mobile-menu-item-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu:not([hidden]), .mobile-menu:not([hidden]) > *, .mobile-menu.is-closing { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
+
+/* ---------- Modale produit (public) ---------- */
+.product-modal::backdrop { backdrop-filter: blur(4px); }
+.product-modal[open] { animation: admin-modal-in 320ms cubic-bezier(.16, 1, .3, 1); }
+.product-modal[open]::backdrop { animation: admin-fade-in 240ms ease-out; }
+.product-modal[open] [data-dialog-image] { animation: product-image-in 600ms cubic-bezier(.16, 1, .3, 1); }
+.product-modal[open] .p-6 > * { animation: product-content-in 420ms cubic-bezier(.16, 1, .3, 1) both; }
+.product-modal[open] .p-6 > :nth-child(2) { animation-delay: 50ms; }
+.product-modal[open] .p-6 > :nth-child(3) { animation-delay: 100ms; }
+.product-modal[open] .p-6 > :nth-child(4) { animation-delay: 150ms; }
+.product-modal[open] .p-6 > :nth-child(5) { animation-delay: 190ms; }
+.product-modal[open] .p-6 > :nth-child(6) { animation-delay: 230ms; }
+.product-modal.is-closing { animation: admin-modal-out 180ms ease-in forwards; }
+.product-modal.is-closing::backdrop { animation: admin-fade-out 180ms ease-in forwards; }
+@keyframes product-image-in { from { transform: scale(1.08); filter: blur(4px); } to { transform: scale(1); filter: blur(0); } }
+@keyframes product-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .product-modal[open], .product-modal[open]::backdrop, .product-modal[open] *, .product-modal.is-closing { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
+
+/* ---------- Modales admin ---------- */
+.admin-modal::backdrop {
+  background-color: rgb(16 41 30 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.admin-modal[open] {
+  animation: admin-modal-in 260ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.admin-modal[open]::backdrop {
+  animation: admin-fade-in 220ms ease-out;
+}
+
+.admin-modal.is-closing {
+  animation: admin-modal-out 170ms ease-in forwards;
+}
+
+.admin-modal.is-closing::backdrop {
+  animation: admin-fade-out 170ms ease-in forwards;
+}
+
+@keyframes admin-modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes admin-modal-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(12px) scale(.97); }
+}
+
+@keyframes admin-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes admin-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- Spinner des boutons ---------- */
+.admin-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  opacity: .9;
+  animation: admin-spin 650ms linear infinite;
+}
+
+.admin-spinner[hidden] { display: none; }
+
+.admin-submit[aria-busy="true"] {
+  cursor: progress;
+  opacity: .85;
+}
+
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Toasts ---------- */
+.admin-toast {
+  animation: admin-toast-in 320ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.admin-toast.is-leaving {
+  animation: admin-toast-out 220ms ease-in forwards;
+}
+
+.admin-toast-progress {
+  transform-origin: left;
+  animation: admin-toast-progress linear forwards;
+}
+
+@keyframes admin-toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes admin-toast-out {
+  to { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes admin-toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-modal[open],
+  .admin-modal[open]::backdrop,
+  .admin-modal.is-closing,
+  .admin-modal.is-closing::backdrop,
+  .admin-toast,
+  .admin-toast.is-leaving {
+    animation-duration: 1ms;
+  }
+}

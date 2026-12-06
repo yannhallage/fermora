@@ -1,5 +1,4 @@
-<%- include('../../partials/admin/page-heading', { title: adminPage.title, description: adminPage.description }) %>
-<section class="relative overflow-hidden rounded-2xl bg-[#18392b] text-white p-6 sm:p-9 mb-7">
+<section class="relative overflow-hidden rounded-2xl bg-[#18392b] text-white p-6 sm:p-9 mb-6">
   <div class="absolute -right-12 -top-20 size-72 rounded-full border-[40px] border-white/5 pointer-events-none"></div>
   <div class="relative max-w-xl">
     <span class="text-xs text-[#d9e6ad] font-semibold tracking-widest uppercase">Votre espace FERMORA</span>
@@ -7,7 +6,5 @@
     <p class="text-sm sm:text-base text-white/70 mt-3">Gérez vos produits et leur disponibilité depuis votre espace de gestion.</p>
   </div>
 </section>
-<section class="bg-white border border-[#e2e7dd] rounded-2xl overflow-hidden">
-  <div class="px-5 py-4 flex items-center justify-between gap-3 border-b border-[#edf0e9]"><h2 class="font-bold">Mes produits</h2><a href="/admin/produits" class="text-sm font-semibold text-[#41632d] hover:underline">Ouvrir le catalogue</a></div>
-  <%- include('../../partials/admin/empty-state', { icon: adminPage.icon, title: adminPage.emptyTitle, description: adminPage.emptyDescription }) %>
-</section>
+<%- include('../../partials/admin/whatsapp-settings') %>
+<%- include('../../partials/admin/product-manager') %>
