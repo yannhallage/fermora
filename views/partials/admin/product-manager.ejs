@@ -1,0 +1,116 @@
+<%
+  const fv = typeof formValues === 'object' && formValues ? formValues : {};
+  const autoOpenAdd = typeof productFormError === 'string' && productFormError && !fv.product_id;
+  const inputClass = 'mt-1.5 block w-full rounded-xl border border-[#dfe5d9] bg-white px-3.5 py-2.5 font-normal outline-none transition focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20';
+  const statusLabel = (s) => s === 'PUBLISHED' ? 'Publié' : s === 'ARCHIVED' ? 'Archivé' : 'Brouillon';
+%>
+<section aria-labelledby="productsListHeading">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 id="productsListHeading" class="font-['Manrope'] text-lg font-extrabold">Mes produits</h2>
+      <p class="text-sm text-[#657568]"><%= products.length %> produit<%= products.length === 1 ? '' : 's' %></p>
+    </div>
+    <button type="button" data-modal-open="addProductDialog" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#18392b] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#2d513a] active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#648343]">
+      <i data-lucide="plus" class="size-4"></i> Ajouter un produit
+    </button>
+  </div>
+
+  <% if (products.length > 0) { %>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <% products.forEach((product) => { %>
+        <li class="admin-product-card group flex flex-col overflow-hidden rounded-2xl border border-[#e2e7dd] bg-white transition hover:-translate-y-0.5 hover:border-[#c9d6bd] hover:shadow-lg hover:shadow-[#18392b]/5">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#e7edda]">
+            <img src="<%= product.image || '/images/product-placeholder.svg' %>" alt="<%= product.imageAlt %>" loading="lazy" class="size-full object-cover transition duration-300 group-hover:scale-105">
+            <span class="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-[#31563c] shadow-sm backdrop-blur"><%= statusLabel(product.publicationStatus) %></span>
+          </div>
+          <div class="flex flex-1 flex-col p-3">
+            <p class="truncate text-[11px] font-semibold uppercase tracking-wider text-[#648343]"><%= product.category.name %></p>
+            <h3 class="mt-0.5 truncate text-sm font-bold" title="<%= product.name %>"><%= product.name %></h3>
+            <p class="mt-1 text-sm font-extrabold text-[#18392b]"><%= product.priceLabel || 'Sans prix' %> <span class="text-xs font-medium text-[#657568]">/ <%= product.unit %></span></p>
+            <div class="mt-3 flex gap-1.5 pt-2.5 border-t border-[#edf0e9]">
+              <button type="button" data-edit-product
+                data-product-id="<%= product.id %>"
+                data-product-name="<%= product.name %>"
+                data-product-category="<%= product.categoryId %>"
+                data-product-price="<%= product.priceAmount ?? '' %>"
+                data-product-unit="<%= product.unit %>"
+                data-product-description="<%= product.description %>"
+                data-product-image="<%= product.image || '/images/product-placeholder.svg' %>"
+                aria-label="Modifier <%= product.name %>"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#f1f3ed] px-2 py-2 text-xs font-bold transition hover:bg-[#e3eada]">
+                <i data-lucide="pencil" class="size-3.5"></i> Modifier
+              </button>
+              <button type="button" data-delete-product data-product-id="<%= product.id %>" data-product-name="<%= product.name %>" aria-label="Supprimer <%= product.name %>" class="grid size-8 shrink-0 place-items-center rounded-lg text-[#8a3425] transition hover:bg-[#fff0ed]">
+                <i data-lucide="trash-2" class="size-4"></i>
+              </button>
+            </div>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <div class="rounded-2xl border border-dashed border-[#d5ddcc] bg-white px-5 py-12 text-center">
+      <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-[#eaf2df] text-[#41632d]"><i data-lucide="package-open" class="size-6"></i></span>
+      <h3 class="mt-4 font-bold">Aucun produit pour le moment</h3>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#657568]">Ajoutez votre premier produit pour le publier sur le site.</p>
+    </div>
+  <% } %>
+</section>
+
+<% [
+  { id: 'addProductDialog', mode: 'add', title: 'Ajouter un produit', subtitle: 'Le produit sera publié dès que l’image sera enregistrée.', submit: 'Ajouter et publier', loading: 'Publication…' },
+  { id: 'editProductDialog', mode: 'edit', title: 'Modifier le produit', subtitle: 'Laissez la photo vide pour conserver l’image actuelle.', submit: 'Enregistrer', loading: 'Enregistrement…' },
+].forEach((d) => { const isAdd = d.mode === 'add'; const v = isAdd ? fv : {}; %>
+<dialog id="<%= d.id %>" data-admin-modal <%- isAdd ? `data-auto-open="${autoOpenAdd ? 'true' : 'false'}"` : '' %> aria-labelledby="<%= d.id %>Title" class="admin-modal m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white p-0 text-[#18392b] shadow-2xl">
+  <div class="flex items-start justify-between gap-4 border-b border-[#edf0e9] px-5 py-4 sm:px-6">
+    <div><p class="text-[11px] font-bold uppercase tracking-[.15em] text-[#648343]">Catalogue</p><h2 id="<%= d.id %>Title" class="mt-1 font-['Manrope'] text-xl font-extrabold"><%= d.title %></h2><p class="mt-1 text-xs text-[#657568]"><%= d.subtitle %></p></div>
+    <button type="button" data-modal-close aria-label="Fermer" class="grid size-9 shrink-0 place-items-center rounded-full bg-[#f1f3ed] transition hover:rotate-90 hover:bg-[#e7edda]"><i data-lucide="x" class="size-4"></i></button>
+  </div>
+  <form method="post" action="/admin/produits" enctype="multipart/form-data" <%- isAdd ? '' : 'data-edit-product-form' %> class="space-y-4 px-5 py-5 sm:px-6">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="block text-sm font-semibold">Nom du produit *<input name="name" required minlength="2" maxlength="120" value="<%= v.name || '' %>" autocomplete="off" class="<%= inputClass %>"></label>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <label class="block text-sm font-semibold sm:col-span-1">Catégorie *<select name="category_id" required class="<%= inputClass %>"><option value="">Choisir…</option><% categories.forEach((category) => { %><option value="<%= category.id %>" <%= v.category_id === category.id ? 'selected' : '' %>><%= category.name %></option><% }) %></select></label>
+      <label class="block text-sm font-semibold">Prix (FCFA) *<input name="price_amount" type="number" required min="1" step="1" inputmode="numeric" value="<%= v.price_amount || '' %>" class="<%= inputClass %>"></label>
+      <label class="block text-sm font-semibold">Unité *<input name="sale_unit" required maxlength="60" value="<%= v.sale_unit || 'unité' %>" class="<%= inputClass %>"></label>
+    </div>
+    <div data-image-upload>
+      <p class="text-sm font-semibold">Photo du produit <%= isAdd ? '*' : '(facultative)' %></p>
+      <input name="image" type="file" accept="image/jpeg,image/png,image/webp" <%= isAdd ? 'required' : '' %> class="sr-only" data-image-input>
+      <div data-image-dropzone role="button" tabindex="0" class="mt-1.5 flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#dfe5d9] bg-[#fcfdf9] px-5 py-6 text-center transition hover:border-[#648343] hover:bg-[#f6f8f1]">
+        <span data-upload-empty class="flex flex-col items-center">
+          <% if (!isAdd) { %><img data-current-image alt="Image actuelle" class="mb-3 size-16 rounded-xl object-cover shadow-sm"><% } else { %>
+          <span class="grid size-11 place-items-center rounded-full bg-[#eef3e7] text-[#41632d]"><i data-lucide="cloud-upload" class="size-5"></i></span><% } %>
+          <span class="mt-2 text-sm font-bold"><%= isAdd ? 'Choisissez une image ou glissez-la ici.' : 'Remplacer l’image' %></span>
+          <span class="mt-1 text-xs text-[#657568]">JPEG, PNG ou WebP · 5 Mo maximum</span>
+          <button type="button" data-browse-image class="mt-3 rounded-xl border border-[#dfe5d9] bg-white px-4 py-2 text-sm font-bold shadow-sm">Parcourir</button>
+        </span>
+        <span data-upload-preview hidden class="flex flex-col items-center">
+          <img data-upload-preview-image alt="" class="size-20 rounded-2xl object-cover shadow-sm">
+          <span data-upload-file-name class="mt-2 max-w-xs truncate text-sm font-bold"></span>
+          <button type="button" data-clear-image class="mt-2 text-xs font-semibold text-[#8a3425] underline underline-offset-4">Retirer l’image</button>
+        </span>
+      </div>
+    </div>
+    <label class="block text-sm font-semibold">Description (facultative)<textarea name="description" maxlength="1000" rows="3" class="<%= inputClass %>"><%= v.description || '' %></textarea></label>
+    <% if (categories.length === 0) { %><p class="rounded-xl bg-[#fff6dc] px-4 py-3 text-sm text-[#67551c]">Initialisez les catégories avec la commande <code>pnpm categories:seed</code> avant d’ajouter un produit.</p><% } %>
+    <div class="flex flex-col-reverse justify-end gap-2.5 border-t border-[#edf0e9] pt-4 sm:flex-row">
+      <button type="button" data-modal-close class="rounded-xl border border-[#dfe5d9] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#f5f6f1]">Annuler</button>
+      <button type="submit" data-loading-label="<%= d.loading %>" <%= categories.length === 0 ? 'disabled' : '' %> class="admin-submit inline-flex min-w-40 items-center justify-center gap-2 rounded-xl bg-[#18392b] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#2d513a] disabled:cursor-not-allowed disabled:opacity-60"><span data-button-spinner hidden class="admin-spinner" aria-hidden="true"></span><span data-button-label><%= d.submit %></span></button>
+    </div>
+  </form>
+</dialog>
+<% }) %>
+
+<dialog id="deleteProductDialog" data-admin-modal aria-labelledby="deleteProductTitle" class="admin-modal m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-0 text-[#18392b] shadow-2xl">
+  <div class="p-6">
+    <div class="grid size-12 place-items-center rounded-2xl bg-[#fff0ed] text-[#8a3425]"><i data-lucide="triangle-alert" class="size-6"></i></div>
+    <h2 id="deleteProductTitle" class="mt-4 font-['Manrope'] text-xl font-extrabold">Supprimer ce produit ?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-[#657568]">La suppression de <strong data-delete-product-name class="text-[#18392b]"></strong> est définitive. Les demandes déjà reçues conserveront leur récapitulatif.</p>
+    <form method="post" action="/admin/produits" data-delete-product-form class="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="button" data-modal-close class="rounded-xl border border-[#dfe5d9] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#f5f6f1]">Annuler</button>
+      <button type="submit" data-loading-label="Suppression…" class="admin-submit inline-flex min-w-32 items-center justify-center gap-2 rounded-xl bg-[#9a3b2c] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#7e3024] disabled:cursor-not-allowed disabled:opacity-60"><span data-button-spinner hidden class="admin-spinner" aria-hidden="true"></span><span data-button-label>Supprimer</span></button>
+    </form>
+  </div>
+</dialog>

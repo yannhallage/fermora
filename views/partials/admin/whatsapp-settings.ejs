@@ -1,0 +1,15 @@
+<section aria-labelledby="whatsappSettingsHeading" class="mb-6 flex flex-col gap-4 rounded-2xl border border-[#e2e7dd] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
+  <div class="flex flex-1 items-center gap-3">
+    <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#25d366]/10"><img src="/images/whatsapp.png" alt="" aria-hidden="true" width="24" height="24" class="size-6"></span>
+    <div class="min-w-0">
+      <h2 id="whatsappSettingsHeading" class="font-bold">Numéro WhatsApp du site</h2>
+      <p class="text-sm text-[#657568]">Utilisé par tous les boutons WhatsApp du site public.<% if (whatsappNumber) { %> Actuel : <a href="https://wa.me/<%= whatsappNumber %>" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#18392b] underline underline-offset-2"><%= whatsappNumberLabel %></a><% } %></p>
+    </div>
+  </div>
+  <form method="post" action="/admin/parametres/whatsapp" class="flex w-full gap-2 sm:w-auto">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="sr-only" for="whatsappNumberInput">Nouveau numéro WhatsApp</label>
+    <input id="whatsappNumberInput" name="whatsapp_number" type="tel" required maxlength="25" inputmode="tel" autocomplete="off" value="<%= whatsappNumberLabel %>" placeholder="+225 07 00 00 00 00" class="min-w-0 flex-1 rounded-xl border border-[#dfe5d9] px-3.5 py-2.5 text-sm outline-none transition focus:border-[#648343] focus:ring-2 focus:ring-[#648343]/20 sm:w-56">
+    <button type="submit" data-loading-label="Enregistrement…" class="admin-submit inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#18392b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#2d513a] disabled:cursor-not-allowed disabled:opacity-60"><span data-button-spinner hidden class="admin-spinner" aria-hidden="true"></span><span data-button-label>Enregistrer</span></button>
+  </form>
+</section>

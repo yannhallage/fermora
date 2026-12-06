@@ -16,7 +16,7 @@
   <% if (catalogueUnavailable) { %>
     <p class="py-12 text-center text-[#647167]" role="status">Le catalogue est temporairement indisponible. Réessayez dans quelques instants.</p>
   <% } else { %>
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6" <%= products.length === 0 ? 'hidden' : '' %>>
+    <div id="productGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 mt-6" <%= products.length === 0 ? 'hidden' : '' %>>
       <% products.forEach((product) => { %>
         <%- include('product-card', { product }) %>
       <% }) %>

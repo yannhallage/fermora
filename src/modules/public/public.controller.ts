@@ -3,6 +3,7 @@ import { appConfig } from "../../config/app.config.js";
 import { env } from "../../config/env.js";
 import { homeQuerySchema } from "./public.schemas.js";
 import { publicService } from "./public.service.js";
+import { settingsService } from "../settings/settings.service.js";
 import type { HomeViewModel } from "./public.types.js";
 
 function renderPage(
@@ -48,6 +49,7 @@ export const publicController = {
       catalogueUnavailable = true;
     }
 
+    const site = await settingsService.getPublicSite();
     try {
       response.render("layouts/public", {
         ...homePage,
@@ -60,7 +62,7 @@ export const publicController = {
           title: "FERMORA — De la ferme à votre table",
         },
         page: "pages/public/home",
-        site: appConfig,
+        site,
       });
     } catch (error) {
       next(error);

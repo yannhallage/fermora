@@ -37,6 +37,17 @@ export type NewProductRecord = {
   };
 };
 
+export type ProductUpdateRecord = {
+  productId: string;
+  categoryId: string;
+  name: string;
+  description: string;
+  priceAmount: number;
+  unit: string;
+  updatedBy: string;
+  image?: NewProductRecord["image"];
+};
+
 type ProductRow = {
   id: string;
   category_id: string;
@@ -351,6 +362,117 @@ export const productRepository = {
       console.error("Création du produit impossible", error);
       throw new ProductStoreError("créer");
     }
+  },
+
+  async update(input: ProductUpdateRecord): Promise<boolean> {
+    const supabase = createSupabasePrivilegedClient();
+    const { data: category, error: categoryError } = await supabase
+      .from("categories")
+      .select("id")
+      .eq("id", input.categoryId)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (categoryError) {
+      console.error("Vérification de la catégorie impossible", categoryError);
+      throw new ProductStoreError("modifier");
+    }
+    if (!category) throw new ProductCategoryUnavailableError();
+
+    const { data: updated, error: updateError } = await supabase
+      .from("products")
+      .update({
+        category_id: input.categoryId,
+        name: input.name,
+        short_description: input.description,
+        description: input.description,
+        price_amount: input.priceAmount,
+        pricing_type: "FIXED",
+        sale_unit: input.unit,
+      })
+      .eq("id", input.productId)
+      .select("id")
+      .maybeSingle();
+    if (updateError) {
+      console.error("Modification du produit impossible", updateError);
+      throw new ProductStoreError("modifier");
+    }
+    if (!updated) return false;
+    if (!input.image) return true;
+
+    const { data: oldImages, error: oldImagesError } = await supabase
+      .from("product_images")
+      .select("id, media_asset_id")
+      .eq("product_id", input.productId);
+    if (oldImagesError) {
+      console.error("Lecture des images du produit impossible", oldImagesError);
+      throw new ProductStoreError("modifier");
+    }
+
+    const objectPath = `products/${randomUUID()}.${input.image.extension}`;
+    let uploaded = false;
+    let mediaAssetId: string | undefined;
+    try {
+      const { error: uploadError } = await supabase.storage
+        .from(env.SUPABASE_STORAGE_BUCKET)
+        .upload(objectPath, input.image.buffer, {
+          cacheControl: "3600",
+          contentType: input.image.mimeType,
+          upsert: false,
+        });
+      if (uploadError) throw uploadError;
+      uploaded = true;
+
+      const { data: mediaAsset, error: mediaError } = await supabase
+        .from("media_assets")
+        .insert({
+          storage_bucket: env.SUPABASE_STORAGE_BUCKET,
+          storage_path: objectPath,
+          original_name: safeOriginalName(input.image.originalName),
+          mime_type: input.image.mimeType,
+          byte_size: input.image.buffer.byteLength,
+          alt_text: input.image.altText,
+          visibility: "PUBLIC",
+          created_by: input.updatedBy,
+        })
+        .select("id")
+        .single();
+      if (mediaError || !mediaAsset) throw mediaError ?? new Error("Métadonnées image absentes");
+      mediaAssetId = mediaAsset.id;
+
+      const oldIds = (oldImages ?? []).map((image) => image.id);
+      if (oldIds.length > 0) {
+        const { error: unlinkError } = await supabase.from("product_images").delete().in("id", oldIds);
+        if (unlinkError) throw unlinkError;
+      }
+      const { error: linkError } = await supabase.from("product_images").insert({
+        product_id: input.productId,
+        media_asset_id: mediaAsset.id,
+        alt_text: input.image.altText,
+        is_primary: true,
+        display_order: 0,
+      });
+      if (linkError) throw linkError;
+    } catch (error) {
+      if (mediaAssetId) {
+        const { error: cleanupError } = await supabase.from("media_assets").delete().eq("id", mediaAssetId);
+        if (cleanupError) console.error("Annulation des métadonnées image impossible", cleanupError);
+      }
+      if (uploaded) {
+        const { error: cleanupError } = await supabase.storage.from(env.SUPABASE_STORAGE_BUCKET).remove([objectPath]);
+        if (cleanupError) console.error("Annulation du fichier Storage impossible", cleanupError);
+      }
+      console.error("Remplacement de l’image impossible", error);
+      throw new ProductStoreError("modifier");
+    }
+
+    for (const oldMediaId of new Set((oldImages ?? []).map((image) => image.media_asset_id))) {
+      try {
+        await cleanupUnreferencedMedia(supabase, oldMediaId);
+      } catch (cleanupError) {
+        console.error("Nettoyage de l’ancienne image impossible", cleanupError);
+      }
+    }
+    return true;
   },
 
   async delete(productId: string): Promise<boolean> {

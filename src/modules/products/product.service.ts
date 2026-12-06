@@ -1,6 +1,7 @@
 import {
   productRepository,
   type NewProductRecord,
+  type ProductUpdateRecord,
 } from "./product.repository.js";
 import type { ProductCreateInput } from "./product.schemas.js";
 import type { ProductCatalog } from "./product.types.js";
@@ -39,6 +40,20 @@ function identifyImage(
     return { mimeType: "image/webp", extension: "webp" };
   }
   return null;
+}
+
+function validateImage(file: Express.Multer.File, altText: string): NewProductRecord["image"] {
+  const imageType = identifyImage(file.buffer);
+  if (!imageType || imageType.mimeType !== file.mimetype || file.size > 5 * 1024 * 1024) {
+    throw new ProductImageValidationError();
+  }
+  return {
+    buffer: file.buffer,
+    mimeType: imageType.mimeType,
+    extension: imageType.extension,
+    originalName: file.originalname,
+    altText,
+  };
 }
 
 export const productService = {
@@ -81,6 +96,25 @@ export const productService = {
       },
     };
     await productRepository.create(record);
+  },
+
+  update(
+    productId: string,
+    input: ProductCreateInput,
+    file: Express.Multer.File | undefined,
+    updatedBy: string,
+  ): Promise<boolean> {
+    const record: ProductUpdateRecord = {
+      productId,
+      categoryId: input.category_id,
+      name: input.name,
+      description: input.description,
+      priceAmount: input.price_amount,
+      unit: input.sale_unit,
+      updatedBy,
+      ...(file ? { image: validateImage(file, input.name) } : {}),
+    };
+    return productRepository.update(record);
   },
 
   delete(productId: string): Promise<boolean> {

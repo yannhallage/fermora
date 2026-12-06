@@ -18,6 +18,7 @@
     "test": "vitest run",
     "admin:first-user": "tsx src/scripts/create-first-admin.ts",
     "categories:seed": "tsx src/scripts/seed-categories.ts",
+    "products:seed": "tsx src/scripts/seed-products.ts",
     "build": "pnpm css:build && tsc -p tsconfig.json",
     "start": "node dist/server.js"
   },

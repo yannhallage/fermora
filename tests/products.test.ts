@@ -78,7 +78,7 @@ describe("product creation and public catalogue", () => {
     expect(formatted.replace(/\D/g, "")).toBe("12500");
   });
 
-  it("renders the admin page with only add and delete actions", async () => {
+  it("renders the admin page with add, edit and delete actions", async () => {
     const html = await ejs.renderFile(path.resolve("views/pages/admin/products.ejs"), {
       adminPage: { title: "Produits", description: "Catalogue FERMORA" },
       categories: [category],
@@ -92,7 +92,8 @@ describe("product creation and public catalogue", () => {
     expect(html).toContain('enctype="multipart/form-data"');
     expect(html).toContain("Ajouter et publier");
     expect(html).toContain("Supprimer ce produit ?");
-    expect(html).not.toContain("Modifier le produit");
+    expect(html).toContain("Modifier le produit");
+    expect(html).toContain("data-edit-product-form");
   });
 
   it("renders the public product price and accessible image action", async () => {

@@ -4,15 +4,30 @@ const menuButton = document.getElementById("menuButton");
 const mobileMenu = document.getElementById("mobileMenu");
 
 if (menuButton instanceof HTMLButtonElement && mobileMenu instanceof HTMLElement) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const setMenuOpen = (open) => {
-    mobileMenu.hidden = !open;
+    if (open) {
+      mobileMenu.classList.remove("is-closing");
+      mobileMenu.hidden = false;
+    } else if (!mobileMenu.hidden) {
+      if (reduceMotion.matches) {
+        mobileMenu.hidden = true;
+      } else {
+        mobileMenu.classList.add("is-closing");
+        mobileMenu.addEventListener("animationend", () => {
+          if (!mobileMenu.classList.contains("is-closing")) return;
+          mobileMenu.classList.remove("is-closing");
+          mobileMenu.hidden = true;
+        }, { once: true });
+      }
+    }
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
     menuButton.innerHTML = `<i data-lucide="${open ? "x" : "menu"}" class="size-6"></i>`;
     icons();
   };
 
-  menuButton.addEventListener("click", () => setMenuOpen(mobileMenu.hidden));
+  menuButton.addEventListener("click", () => setMenuOpen(mobileMenu.hidden || mobileMenu.classList.contains("is-closing")));
   mobileMenu.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
   });
@@ -22,7 +37,6 @@ if (menuButton instanceof HTMLButtonElement && mobileMenu instanceof HTMLElement
 }
 
 const productDialog = document.getElementById("productDialog");
-const requestType = document.getElementById("requestType");
 
 if (productDialog instanceof HTMLDialogElement) {
   const dialogImage = productDialog.querySelector("[data-dialog-image]");
@@ -55,6 +69,30 @@ if (productDialog instanceof HTMLDialogElement) {
     icons();
   });
 
+  const closeProductDialog = () => {
+    if (!productDialog.open || productDialog.classList.contains("is-closing")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      productDialog.close();
+      return;
+    }
+    productDialog.classList.add("is-closing");
+    productDialog.addEventListener("animationend", () => {
+      productDialog.classList.remove("is-closing");
+      productDialog.close();
+    }, { once: true });
+  };
+  productDialog.querySelector("form[method='dialog']")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    closeProductDialog();
+  });
+  productDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProductDialog();
+  });
+  productDialog.addEventListener("click", (event) => {
+    if (event.target === productDialog) closeProductDialog();
+  });
+
   const requestProductButton = productDialog.querySelector("[data-request-product]");
   requestProductButton?.addEventListener("click", () => {
     const message = [
@@ -65,7 +103,8 @@ if (productDialog instanceof HTMLDialogElement) {
       `Prix : ${dialogPrice instanceof HTMLElement ? dialogPrice.textContent : ""}`,
       `Catégorie : ${dialogLabel instanceof HTMLElement ? dialogLabel.textContent : ""}`,
     ].join("\n");
-    window.location.href = `https://wa.me/225747170370?text=${encodeURIComponent(message)}`;
+    const whatsappNumber = productDialog.dataset.whatsapp || "225747170370";
+    window.location.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   });
 }
 
@@ -104,7 +143,7 @@ if (
 
   const makeProductCard = (product) => {
     const card = document.createElement("article");
-    card.className = "group overflow-hidden rounded-[24px] border border-[#18392b]/10 bg-white transition-shadow hover:shadow-lg";
+    card.className = "group flex flex-col overflow-hidden rounded-2xl border border-[#e2e7dd] bg-white transition hover:-translate-y-0.5 hover:border-[#c9d6bd] hover:shadow-lg hover:shadow-[#18392b]/5";
     card.dataset.productId = product.id;
 
     const imageWrap = document.createElement("div");
@@ -113,39 +152,34 @@ if (
     image.src = product.image || "/images/product-placeholder.svg";
     image.alt = product.imageAlt || `${product.name} — photo du produit`;
     image.loading = "lazy";
-    image.className = "size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105";
-    const category = document.createElement("span");
-    category.className = "absolute left-3 top-3 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-[#18392b]";
-    category.textContent = product.category.name;
-    imageWrap.append(image, category);
+    image.className = "size-full object-cover transition duration-300 motion-safe:group-hover:scale-105";
+    const badge = document.createElement("span");
+    badge.className = "absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-[#31563c] shadow-sm backdrop-blur";
+    badge.textContent = "Sur demande";
+    imageWrap.append(image, badge);
 
     const body = document.createElement("div");
-    body.className = "p-5";
-    const availability = document.createElement("p");
-    availability.className = "flex items-center gap-2 text-xs text-[#647167]";
-    const availabilityDot = document.createElement("span");
-    availabilityDot.className = "size-2 rounded-full bg-[#b79b55]";
-    availability.append(availabilityDot, document.createTextNode("Disponibilité à confirmer"));
+    body.className = "flex flex-1 flex-col p-3";
+    const category = document.createElement("p");
+    category.className = "truncate text-[11px] font-semibold uppercase tracking-wider text-[#648343]";
+    category.textContent = product.category.name;
     const title = document.createElement("h3");
-    title.className = "mt-3 text-xl font-extrabold";
+    title.className = "mt-0.5 truncate text-sm font-bold";
+    title.title = product.name;
     title.textContent = product.name;
-    const description = document.createElement("p");
-    description.className = "mt-2 min-h-11 text-sm leading-relaxed text-[#58675b]";
-    description.textContent = product.description || "";
-    const footer = document.createElement("div");
-    footer.className = "mt-5 flex items-center justify-between gap-2 border-t border-[#18392b]/10 pt-4";
-    const priceWrap = document.createElement("div");
     const price = document.createElement("p");
-    price.className = "font-bold text-[#18392b]";
-    price.textContent = product.priceLabel || "Prix indisponible";
-    const unit = document.createElement("p");
-    unit.className = "mt-1 text-xs text-[#647167]";
-    unit.textContent = product.unit;
-    priceWrap.append(price, unit);
+    price.className = "mt-1 text-sm font-extrabold text-[#18392b]";
+    price.textContent = `${product.priceLabel || "Prix indisponible"} `;
+    const unit = document.createElement("span");
+    unit.className = "text-xs font-medium text-[#657568]";
+    unit.textContent = `/ ${product.unit}`;
+    price.append(unit);
 
+    const footer = document.createElement("div");
+    footer.className = "mt-auto pt-3";
     const open = document.createElement("button");
     open.type = "button";
-    open.className = "grid size-11 shrink-0 place-items-center rounded-full bg-[#e7edda] transition hover:bg-[#18392b] hover:text-white";
+    open.className = "inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#f1f3ed] px-2 py-2 text-xs font-bold transition hover:bg-[#18392b] hover:text-white";
     open.setAttribute("data-product-open", "");
     open.setAttribute("aria-label", `Voir ${product.name}`);
     open.dataset.productName = product.name;
@@ -156,12 +190,12 @@ if (
     open.dataset.productAlt = product.imageAlt || `${product.name} — photo du produit`;
     open.dataset.productPrice = product.priceLabel || "";
     const icon = document.createElement("i");
-    icon.dataset.lucide = "arrow-up-right";
-    icon.className = "size-5";
-    open.append(icon);
+    icon.dataset.lucide = "eye";
+    icon.className = "size-3.5";
+    open.append(icon, document.createTextNode(" Voir le produit"));
+    footer.append(open);
 
-    footer.append(priceWrap, open);
-    body.append(availability, title, description, footer);
+    body.append(category, title, price, footer);
     card.append(imageWrap, body);
     return card;
   };
@@ -268,70 +302,6 @@ if (
   });
 }
 
-document.querySelectorAll("[data-pro]").forEach((link) => {
-  link.addEventListener("click", () => {
-    if (requestType instanceof HTMLSelectElement) requestType.value = "Commande en gros / devis";
-  });
-});
-
-const contactForm = document.getElementById("contactForm");
-const formResult = document.getElementById("formResult");
-const preparedMessage = document.getElementById("preparedMessage");
-const resultText = document.getElementById("resultText");
-const sendWhatsApp = document.getElementById("sendWhatsApp");
-
-if (
-  contactForm instanceof HTMLFormElement &&
-  formResult instanceof HTMLElement &&
-  preparedMessage instanceof HTMLTextAreaElement &&
-  resultText instanceof HTMLElement
-) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(contactForm);
-    const typeField = contactForm.querySelector("[name='type']");
-    const requestLabel = typeField instanceof HTMLSelectElement
-      ? typeField.selectedOptions[0]?.textContent ?? "Demande"
-      : "Demande";
-    const message = [
-      "Bonjour Fermora,",
-      "",
-      requestLabel,
-      `Produit : ${String(formData.get("product") || "Non précisé")}`,
-      `Nom : ${String(formData.get("name") || "")}`,
-      `Téléphone : ${String(formData.get("phone") || "")}`,
-      `Email : ${String(formData.get("email") || "Non renseigné")}`,
-      "",
-      String(formData.get("message") || ""),
-    ].join("\n");
-
-    preparedMessage.value = message;
-    resultText.textContent = "Votre message est prêt. Aucun envoi automatique n’a été effectué.";
-    formResult.hidden = false;
-
-    const whatsappNumber = contactForm.dataset.whatsapp ?? "";
-    if (sendWhatsApp instanceof HTMLAnchorElement && /^\d{8,15}$/.test(whatsappNumber)) {
-      sendWhatsApp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-      sendWhatsApp.hidden = false;
-    }
-  });
-}
-
-const copyMessage = document.getElementById("copyMessage");
-if (copyMessage instanceof HTMLButtonElement && preparedMessage instanceof HTMLTextAreaElement) {
-  copyMessage.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(preparedMessage.value);
-      if (resultText instanceof HTMLElement) resultText.textContent = "Message copié.";
-    } catch {
-      preparedMessage.select();
-      if (resultText instanceof HTMLElement) {
-        resultText.textContent = "Sélectionnez et copiez le message manuellement.";
-      }
-    }
-  });
-}
-
 const privacyButton = document.getElementById("privacyButton");
 const privacyDialog = document.getElementById("privacyDialog");
 if (privacyButton instanceof HTMLButtonElement && privacyDialog instanceof HTMLDialogElement) {
@@ -369,3 +339,68 @@ if (
 }
 
 document.addEventListener("DOMContentLoaded", icons);
+
+/* ---------- Ancres : défilement précis sous l’en-tête fixe ---------- */
+
+const siteHeader = document.querySelector("header");
+
+function anchorTarget(hash) {
+  if (!hash || hash === "#") return null;
+  try {
+    return document.querySelector(hash);
+  } catch {
+    return null;
+  }
+}
+
+function anchorTop(target) {
+  if (target.id === "accueil") return 0;
+  const headerHeight = siteHeader instanceof HTMLElement ? siteHeader.getBoundingClientRect().height : 0;
+  return Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerHeight - 12);
+}
+
+function scrollToAnchor(target, smooth = true) {
+  const behavior = smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto";
+  window.scrollTo({ top: anchorTop(target), behavior });
+
+  // Les images et animations chargées pendant le défilement décalent la cible : on corrige à l’arrivée.
+  let lastY = -1;
+  let stableFrames = 0;
+  const startedAt = performance.now();
+  const settle = () => {
+    stableFrames = Math.abs(window.scrollY - lastY) < 1 ? stableFrames + 1 : 0;
+    lastY = window.scrollY;
+    if (stableFrames < 4 && performance.now() - startedAt < 2500) {
+      requestAnimationFrame(settle);
+      return;
+    }
+    const top = anchorTop(target);
+    if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: "auto" });
+  };
+  requestAnimationFrame(settle);
+}
+
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link = event.target instanceof Element ? event.target.closest("a[href^='#']") : null;
+  if (!(link instanceof HTMLAnchorElement)) return;
+  const hash = link.getAttribute("href") ?? "";
+  if (hash === "#main") return;
+  const target = anchorTarget(hash);
+  if (!(target instanceof HTMLElement)) return;
+
+  event.preventDefault();
+  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+  scrollToAnchor(target);
+});
+
+window.addEventListener("load", () => {
+  const target = anchorTarget(window.location.hash);
+  if (target instanceof HTMLElement) scrollToAnchor(target, false);
+});
+
+window.addEventListener("popstate", () => {
+  const target = anchorTarget(window.location.hash);
+  if (target instanceof HTMLElement) scrollToAnchor(target, false);
+  else window.scrollTo({ top: 0 });
+});
